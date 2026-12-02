@@ -222,72 +222,90 @@
 				});
 			});
 
-			$(document).ready(function() {
-				// Initialize Map Canvas Panels
-				const map = L.map('map-container').setView([25, 0], 2);
-				L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-					attribution: '© OpenStreetMap contributors'
-				}).addTo(map);
+			// 1. COMPLETELY ISOLATED PANEL SWITCHER (Cannot crash)
+			let activeIndex = 0;
+			const totalPanels = 3;
 
-				// Coordinates reference for camera sweeps
-				const locations = [
-					{ lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" },   // 1993
-					{ lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" },       // 1996
-					{ lat: 35.6664, lng: 139.7313, name: "Konami HQ - Tokyo" }  // 1999
-				];
+			const locations = [
+				{ lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" },   // 1993
+				{ lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" },       // 1996
+				{ lat: 35.6664, lng: 139.7313, name: "Konami HQ - Tokyo" }  // 1999
+			];
 
-				// Drop Pins across coordinate boundaries
-				const markers = [];
-				locations.forEach((loc, index) => {
-					const pin = L.marker([loc.lat, loc.lng]).addTo(map);
-					markers.push(pin);
-					pin.on('click', () => { showSlide(index); });
-				});
+			function showSlide(index) {
+				// Swap Active Text Panels
+				$('.card-panel').removeClass('active').hide();
+				$('#panel-' + index).addClass('active').show();
 
-				let activeIndex = 0;
+				// Highlight Timeline Year Buttons
+				$('.timeline-node').removeClass('active-node');
+				$('#node-' + index).addClass('active-node');
 
-				function showSlide(index) {
-					// 1. Swap Active Text Panels
-					$('.card-panel').removeClass('active');
-					$('#panel-' + index).addClass('active');
+				activeIndex = index;
 
-					// 2. Highlight Timeline Year Buttons
-					$('.timeline-node').removeClass('active-node');
-					$('#node-' + index).addClass('active-node');
-
-					// 3. Move Map Focus
-					map.flyTo([locations[index].lat, locations[index].lng], 6);
-					markers[index].openPopup();
-
-					activeIndex = index;
+				// Move Map Focus safely only if Leaflet successfully downloaded
+				if (typeof window.mapInstance !== 'undefined' && window.mapInstance !== null) {
+					try {
+						window.mapInstance.flyTo([locations[index].lat, locations[index].lng], 6);
+						if (window.systemMarkers && window.systemMarkers[index]) {
+							window.systemMarkers[index].openPopup();
+						}
+					} catch(e) {
+						console.log("Map movement waiting for load...");
+					}
 				}
+			}
 
-				// Wire Up Template Next Buttons Action
-				$('.next-btn').on('click', function(e) {
+			// Assign Button Listeners immediately so they never freeze
+			$(document).ready(function() {
+				$('.next-btn').off('click').on('click', function(e) {
 					e.preventDefault();
-					let nextIndex = (activeIndex + 1) % locations.length;
+					let nextIndex = (activeIndex + 1) % totalPanels;
 					showSlide(nextIndex);
 				});
 
-				// Wire Up Template Back Buttons Action
-				$('.prev-btn').on('click', function(e) {
+				$('.prev-btn').off('click').on('click', function(e) {
 					e.preventDefault();
-					let prevIndex = (activeIndex - 1 + locations.length) % locations.length;
+					let prevIndex = (activeIndex - 1 + totalPanels) % totalPanels;
 					showSlide(prevIndex);
 				});
 
-				// Wire Up Bottom Horizontal Year Node Clicks Action
-				$('.timeline-node').on('click', function() {
+				$('.timeline-node').off('click').on('click', function() {
 					let nodeIndex = parseInt(this.id.split('-')[1]);
 					showSlide(nodeIndex);
 				});
+			});
 
-				// Trigger first panel camera placement instantly
-				showSlide(0);
+			// 2. ISOLATED MAP ENGINE (Runs completely separately)
+			window.addEventListener('load', function() {
+				// Initialize Map Canvas Panels safely
+				try {
+					window.mapInstance = L.map('map-container').setView([47.6062, -122.3321], 5);
+					
+					L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+						attribution: '© OpenStreetMap contributors'
+					}).addTo(window.mapInstance);
 
-				// Force render map grid tiles layer bounds loop
-				setInterval(() => { map.invalidateSize(); }, 400);
+					// Drop Pins across coordinate boundaries
+					window.systemMarkers = [];
+					locations.forEach((loc, index) => {
+						const pin = L.marker([loc.lat, loc.lng])
+							.addTo(window.mapInstance)
+							.bindPopup(`<b>${loc.name}</b>`);
+						
+						window.systemMarkers.push(pin);
+						pin.on('click', () => { showSlide(index); });
+					});
+
+					// Trigger initial layout check
+					showSlide(0);
+
+					// Continually redraw container tiles to fix gray background boxes
+					setInterval(() => { window.mapInstance.invalidateSize(); }, 400);
+
+				} catch(mapError) {
+					console.log("Map loading on standby...", mapError);
+				}
 			});
 		</script>
 	</body>
-</html>
