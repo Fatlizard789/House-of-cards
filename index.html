@@ -180,12 +180,11 @@
 						<!-- ========================================== -->
 
 		<!-- BALANCING ENGINE SCRIPT (Put this directly below the box inside your code) -->
-		<script>
+	<script>
 			window.addEventListener('load', function() {
-				if (typeof $ === 'undefined') return;
-
 				const POOL_CAP = 3000000;
-				let barValues =; // COMPLETE VALID ARRAY DEFINITION
+				// Tracks current numeric allocations for all 5 bars
+				let barValues =;
 
 				function balanceSliders(changedIndex) {
 					let activeVal = barValues[changedIndex];
@@ -210,19 +209,38 @@
 						}
 					});
 
+					// FORCES NUMBERS TO REWRITE: Uses pure native DOM commands
 					for (let i = 0; i < 5; i++) {
-						document.getElementById(`live-val-${i}`).innerText = '$' + barValues[i].toLocaleString();
-						let fillPercentage = (barValues[i] / POOL_CAP) * 100;
-						document.getElementById(`live-fill-${i}`).style.height = fillPercentage + '%';
-						document.getElementById(`slider-${i}`).value = barValues[i];
+						let labelElement = document.getElementById(`live-val-${i}`);
+						let fillElement = document.getElementById(`live-fill-${i}`);
+						let sliderElement = document.getElementById(`slider-${i}`);
+
+						if (labelElement) {
+							labelElement.innerText = '$' + barValues[i].toLocaleString();
+						}
+						if (fillElement) {
+							let fillPercentage = (barValues[i] / POOL_CAP) * 100;
+							fillElement.style.height = fillPercentage + '%';
+						}
+						if (sliderElement) {
+							sliderElement.value = barValues[i];
+						}
 					}
 				}
 
-				$('.chart-slider').on('input', function() {
-					let index = parseInt(this.id.split('-')[1]);
-					barValues[index] = parseInt($(this).val());
-					balanceSliders(index);
-				});
+				// Attaches direct real-time input listeners to all 5 sliders
+				for (let i = 0; i < 5; i++) {
+					let el = document.getElementById(`slider-${i}`);
+					if (el) {
+						el.addEventListener('input', function() {
+							barValues[i] = parseInt(this.value);
+							balanceSliders(i);
+						});
+					}
+				}
+
+				// Initialize visual calculations on page startup
+				balanceSliders(0);
 			});
 		</script>
 
