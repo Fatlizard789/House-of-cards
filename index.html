@@ -183,55 +183,74 @@
 
 				<!-- COMPLETELY FREE FREESTYLE BAR DRAGGER ENGINE -->
 			<!-- FREESTYLE INDEPENDENT DIVISION ENGINE SCRIPT -->
+			<!-- VALUE DISTRIBUTION 5-COLUMN BALANCER REALTIME SCRIPT -->
 		<script>
-			let bootFreestyleCheck = setInterval(function() {
+			// We look for our slider elements container every 100ms to bypass theme animation overrides
+			let bootBalancerCheck = setInterval(function() {
 				if (document.getElementById('slider-0') === null) return;
-				clearInterval(bootFreestyleCheck);
-				startFreestyleChartEngine();
+				clearInterval(bootBalancerCheck);
+				startSharedPoolBalancer();
 			}, 100);
 
-			function startFreestyleChartEngine() {
-				const BAR_MAX_LIMIT = 3000000;
+			function startSharedPoolBalancer() {
+				const TOTAL_POOL_CAP = 3000000;
+				// Starts perfectly balanced split evenly across all 5 columns ($600,000 each)
+				let poolValues =;
 
-				// Your real-world item cost configurations
-				const ITEM_PRICES = [
-					2.50,       // Column 0: Coke ($2.50)
-					6.00,       // Column 1: Burgers ($6.00)
-					1000.00,    // Column 2: Phones ($1,000)
-					30000.00,   // Column 3: Cars ($30,000)
-					400000.00   // Column 4: Houses ($400,000)
-				];
+				function computeAllocations(changedIndex) {
+					let draggedValue = poolValues[changedIndex];
+					let remainderTarget = TOTAL_POOL_CAP - draggedValue;
 
-				function updateSingleColumn(index, chosenMoneyValue) {
-					// 1. Math Equation: Divide selected bar money by the item price
-					let unitsCount = Math.floor(chosenMoneyValue / ITEM_PRICES[index]);
+					// Filter out the dragged bar to find the remaining 4 bars
+					let otherIndices = [0, 1, 2, 3, 4].filter(idx => idx !== changedIndex);
+					let sumOthers = 0;
+					otherIndices.forEach(idx => { sumOthers += poolValues[idx]; });
 
-					// 2. Rewrite text display above the specific moving column
-					let textLabel = document.getElementById(`live-val-${index}`);
-					if (textLabel) {
-						textLabel.innerText = unitsCount.toLocaleString();
-					}
+					otherIndices.forEach((idx, i) => {
+						if (sumOthers > 0) {
+							let splitRatio = poolValues[idx] / sumOthers;
+							if (i === otherIndices.length - 1) {
+								// Last column takes the remaining absolute dust to avoid rounding calculation glitches
+								let currentSum = draggedValue;
+								for (let j = 0; j < i; j++) { currentSum += poolValues[otherIndices[j]]; }
+								poolValues[idx] = TOTAL_POOL_CAP - currentSum;
+							} else {
+								poolValues[idx] = Math.round(remainderTarget * splitRatio);
+							}
+						} else {
+							// Default fallback split if all other items hit absolute zero
+							poolValues[idx] = Math.round(remainderTarget / 4);
+						}
+					});
 
-					// 3. Move the physical blue fill height parameter with the cursor
-					let fillBar = document.getElementById(`live-fill-${index}`);
-					if (fillBar) {
-						let heightPercentage = (chosenMoneyValue / BAR_MAX_LIMIT) * 100;
-						fillBar.style.height = heightPercentage + '%';
+					// Force visual updates onto the native DOM layout tags
+					for (let i = 0; i < 5; i++) {
+						let label = document.getElementById(`live-val-${i}`);
+						let fill = document.getElementById(`live-fill-${i}`);
+						let slider = document.getElementById(`slider-${i}`);
+
+						if (label) label.innerText = '$' + poolValues[i].toLocaleString();
+						if (slider) slider.value = poolValues[i];
+						if (fill) {
+							let heightPct = (poolValues[i] / TOTAL_POOL_CAP) * 100;
+							fill.style.height = heightPct + '%';
+						}
 					}
 				}
 
-				// Attach separate listeners to all 5 columns so they remain independent
+				// Bind real-time tracking input interactions directly to the columns
 				for (let i = 0; i < 5; i++) {
-					let sliderInput = document.getElementById(`slider-${i}`);
-					if (sliderInput) {
-						sliderInput.addEventListener('input', function() {
-							updateSingleColumn(i, this.value);
+					let el = document.getElementById(`slider-${i}`);
+					if (el) {
+						el.addEventListener('input', function() {
+							poolValues[i] = parseInt(this.value);
+							computeAllocations(i);
 						});
-						
-						// Run at startup to render original configurations
-						updateSingleColumn(i, sliderInput.value);
 					}
 				}
+
+				// Fire calculation once on boot to sync elements layout height
+				computeAllocations(0);
 			}
 		</script>
 
