@@ -12,9 +12,8 @@
 		<title>TCG History - Interactive Map & Timeline</title>
 		<!-- dont remove this its the template -->
 
-		<!-- Core Map & Timeline Engine Style Dependencies -->
+		<!-- Core Map Style Requirements -->
 		<link rel="stylesheet" href="https://unpkg.com" />
-		<link title="timeline-styles" rel="stylesheet" href="https://knightlab.com" />
 
 		<style>
 			html, body {
@@ -29,8 +28,6 @@
 				display: flex;
 				flex-direction: column;
 			}
-			
-			/* Main Application Frame splitting Top and Bottom */
 			#app-workspace {
 				margin-top: 65px; 
 				height: calc(100% - 65px);
@@ -39,27 +36,36 @@
 				flex-direction: column;
 			}
 
-			/* Top Split Layout: Left Text Card, Right Leaflet Map */
+			/* Top Split Panels */
 			#top-split-panel {
-				height: 60%;
+				height: 75%;
 				width: 100%;
 				display: flex;
 				flex-direction: row;
 				border-bottom: 2px solid rgba(255, 255, 255, 0.1);
 			}
-
-			/* Left Side Content Card Box styled like your screenshot */
 			#text-card-panel {
 				width: 45%;
 				height: 100%;
 				background: #ffffff;
 				color: #2c2c2c !important;
-				padding: 2.5em;
+				padding: 3em 2.5em;
 				overflow-y: auto;
 				position: relative;
-				display: flex;
-				flex-direction: column;
 				border-right: 1px solid rgba(0,0,0,0.1);
+			}
+			#map-container {
+				width: 55%;
+				height: 100%;
+				background: #2c2c2c;
+			}
+
+			/* Text Card Formatting Styles */
+			.card-panel {
+				display: none; /* Hide all by default */
+			}
+			.card-panel.active {
+				display: block; /* Only show active slide */
 			}
 			#text-card-panel h4 {
 				color: #999;
@@ -68,9 +74,8 @@
 				letter-spacing: 0.1em;
 			}
 			#text-card-panel h2 {
-				color: #b13131; /* Bold classic crimson heading color */
+				color: #b13131;
 				font-size: 2.2em;
-				line-height: 1.1;
 				margin: 0 0 0.6em 0;
 				font-weight: 800;
 			}
@@ -78,54 +83,43 @@
 				color: #444 !important;
 				font-size: 1.05em;
 				line-height: 1.6;
-				margin-bottom: 1.5em;
 			}
-			.card-media img {
-				max-width: 100%;
-				height: auto;
-				border-radius: 2px;
-				box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-			}
-
-			/* Slide Navigation Arrow Overlay buttons inside the left panel */
-			.nav-arrow {
-				position: absolute;
-				top: 50%;
-				transform: translateY(-50%);
-				background: none;
-				border: none;
-				font-size: 2.5em;
-				color: #ccc;
-				cursor: pointer;
-				transition: color 0.2s;
-				padding: 10px;
-				z-index: 10;
-			}
-			.nav-arrow:hover { color: #333; }
-			#prev-arrow { left: 10px; }
-			#next-arrow { right: 10px; }
-
-			/* Right Side Map panel Box */
-			#map-container {
-				width: 55%;
-				height: 100%;
-				background: #2c2c2c;
+			
+			/* Clean Button Actions styled like standard template items */
+			.action-row {
+				margin-top: 2em;
+				display: flex;
+				gap: 1em;
 			}
 
-			/* Bottom Timeline Container Track spanning full horizontal viewport width */
-			#timeline-container {
-				height: 40%;
+			/* Manual Timeline Axis Bar Track across the full bottom width */
+			#manual-timeline-bar {
+				height: 25%;
 				width: 100%;
 				background: #ffffff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 40px;
+				border-top: 1px solid rgba(0,0,0,0.1);
 			}
-
-			/* CRITICAL MODIFICATION: Hides TimelineJS's built-in upper slides container layer 
-			   so only the interactive track strip at the bottom remains visible */
-			#timeline-container .tl-slider-container {
-				display: none !important;
+			.timeline-node {
+				background: none;
+				border: none;
+				color: #999;
+				font-size: 1.2em;
+				font-weight: bold;
+				cursor: pointer;
+				padding: 10px 20px;
+				border-bottom: 3px solid transparent;
+				transition: all 0.2s ease;
 			}
-			#timeline-container .tl-timeline {
-				background: #ffffff !important;
+			.timeline-node.active-node {
+				color: #b13131;
+				border-bottom: 3px solid #b13131;
+			}
+			.timeline-node:hover {
+				color: #2c2c2c;
 			}
 		</style>
 	</head>
@@ -152,34 +146,60 @@
 				</nav>
 			</header>
 
-			<!-- Left Side Content Panel Box -->
-<div id="text-card-panel">
+			<!-- Core Screen Workspace Area Wrap -->
+			<div id="app-workspace">
+				<div id="top-split-panel">
+					
+					<!-- Left Side Research Content (Type anything you want directly right here!) -->
+					<div id="text-card-panel">
+						
+						<!-- PANEL 0: MAGIC THE GATHERING -->
+						<div class="card-panel active" id="panel-0">
+							<h4>1993</h4>
+							<h2>Magic: The Gathering Debut</h2>
+							<p>Type your personal research text about Richard Garfield here. You don't have to follow a database configuration model—this panel is directly open for text editing.</p>
+							<div class="action-row">
+								<a href="#" class="button primary next-btn">Next Section ›</a>
+							</div>
+						</div>
 
-    <!-- Clean, Theme-Styled Links that Trigger the Script -->
-    <a href="#" class="nav-arrow" id="prev-arrow" onclick="return false;" style="left: 15px;">‹ Prev</a>
-    <a href="#" class="nav-arrow" id="next-arrow" onclick="return false;" style="right: 15px;">Next ›</a>
-    
-    <!-- PANEL 1: MAGIC THE GATHERING -->
-    <div class="card-panel active-panel" id="panel-0">
-        <h4>1993</h4>
-        <h2>Magic: The Gathering Debut</h2>
-        <p>Type your personal research about Richard Garfield and Wizards of the Coast here.</p>
-    </div>
+						<!-- PANEL 1: POKÉMON TCG -->
+						<div class="card-panel" id="panel-1">
+							<h4>1996</h4>
+							<h2>Pokémon TCG Launches</h2>
+							<p>Type your personal research observations regarding pocket monsters and media franchise expansion rules inside Japan right here.</p>
+							<div class="action-row">
+								<a href="#" class="button prev-btn">‹ Back</a>
+								<a href="#" class="button primary next-btn">Next Section ›</a>
+							</div>
+						</div>
 
-    <!-- PANEL 2: POKÉMON TCG -->
-    <div class="card-panel" id="panel-1" style="display:none;">
-        <h4>1996</h4>
-        <h2>Pokémon TCG Launches</h2>
-        <p>Type your personal research about Media Factory and pocket monsters here.</p>
-    </div>
+						<!-- PANEL 2: YU-GI-OH! -->
+						<div class="card-panel" id="panel-2">
+							<h4>1999</h4>
+							<h2>Yu-Gi-Oh! OCG Premiere</h2>
+							<p>Type your personal research about Konami anime synergies and the absence of complex resources management tables right here.</p>
+							<div class="action-row">
+								<a href="#" class="button prev-btn">‹ Back</a>
+							</div>
+						</div>
 
-    <!-- PANEL 3: YU-GI-OH! -->
-    <div class="card-panel" id="panel-2" style="display:none;">
-        <h4>1999</h4>
-        <h2>Yu-Gi-Oh! OCG Premiere</h2>
-        <p>Type your personal research about Konami and anime lore here.</p>
-    </div>
-</div>
+					</div>
+
+					<!-- Right Side Geographic Map Window Canvas Box -->
+					<div id="map-container"></div>
+				</div>
+
+				<!-- Shared Bottom Row Timeline Navigation Tracking Band -->
+				<div id="manual-timeline-bar">
+					<button class="timeline-node active-node" id="node-0">1993</button>
+					<button class="timeline-node" id="node-1">1996</button>
+					<button class="timeline-node" id="node-2">1999</button>
+				</div>
+			</div>
+
+		</div>
+
 		<!-- dont remove this its the template -->
 		<script src="assets/js/jquery.min.js"></script>
 		<script src="assets/js/jquery.dropotron.min.js"></script>
@@ -188,11 +208,10 @@
 		<script src="assets/js/util.js"></script>
 		<!-- dont remove this its the template -->
 
-		<!-- Core Map and Timeline Engine CDN Network Scripts -->
+		<!-- Core Map Leaflet Library File -->
 		<script src="https://unpkg.com"></script>
-		<script src="https://knightlab.com"></script>
 
-		<!-- Synchronization Core Application Logic Setup -->
+		<!-- Lightweight Control Loop -->
 		<script>
 			// Activate Menu Header Dropdown functionality
 			$(function() {
@@ -204,113 +223,71 @@
 			});
 
 			$(document).ready(function() {
-				// 1. Initialize Leaflet Map
+				// Initialize Map Canvas Panels
 				const map = L.map('map-container').setView([25, 0], 2);
 				L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 					attribution: '© OpenStreetMap contributors'
 				}).addTo(map);
 
-				// 2. Structured Synchronized Dataset Database
-				const tcgHistoryEvents = [
-					{
-						start_date: { year: "1993", month: "8", day: "5" },
-						display_date: "1993",
-						text: { 
-							headline: "Magic: The Gathering Debut", 
-							text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, ing the randomized booster rarity framework for all future trading card games." 
-						},
-						location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" },
-						media: "https://unsplash.com"
-					},
-					{
-						start_date: { year: "1996", month: "10", day: "20" },
-						display_date: "1996",
-						text: { 
-							headline: "Pokémon TCG Launches", 
-							text: "Media Factory rolls out the original Pocket Monsters card run in Japan, shifting collectors' market value drivers directly onto legendary character IP and reflective foil cards." 
-						},
-						location: { lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" },
-						media: "https://unsplash.com"
-					},
-					{
-						start_date: { year: "1999", month: "2", day: "4" },
-						display_date: "1999",
-						text: { 
-							headline: "Yu-Gi-Oh! OCG Premiere", 
-							text: "Konami launches the official card game across Japan, dropping resource management systems for fast-paced, high-stakes action reflecting the anime lore." 
-						},
-						location: { lat: 35.6664, lng: 139.7313, name: "Konami HQ - Tokyo" },
-						media: "https://unsplash.com"
-					}
+				// Coordinates reference for camera sweeps
+				const locations = [
+					{ lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" },   // 1993
+					{ lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" },       // 1996
+					{ lat: 35.6664, lng: 139.7313, name: "Konami HQ - Tokyo" }  // 1999
 				];
 
-				// 3. Format TimelineJS Data Objects Payload
-				const timelinePayload = {
-					events: tcgHistoryEvents.map((evt, idx) => ({
-						unique_id: idx.toString(),
-						start_date: evt.start_date,
-						text: { headline: evt.text.headline, text: "" } // We leave inner slide text blank since we display it manually on the left card panel
-					}))
-				};
-
-				// 4. Instantiate TimelineJS Frame
-				const timelineInstance = new TL.Timeline('timeline-container', timelinePayload, {
-					start_at_slide: 0,
-					height: '100%'
+				// Drop Pins across coordinate boundaries
+				const markers = [];
+				locations.forEach((loc, index) => {
+					const pin = L.marker([loc.lat, loc.lng]).addTo(map);
+					markers.push(pin);
+					pin.on('click', () => { showSlide(index); });
 				});
 
-				// 5. Generate and Bind Interactive Map Pins
-				const systemMapMarkers = {};
-				tcgHistoryEvents.forEach((evt, idx) => {
-					const pin = L.marker([evt.location.lat, evt.location.lng])
-						.addTo(map)
-						.bindPopup(`<b>${evt.text.headline}</b><br>${evt.location.name}`);
-					
-					systemMapMarkers[idx] = pin;
+				let activeIndex = 0;
 
-					// Clicking map marker forces bottom timeline view tracking slider to navigate
-					pin.on('click', () => {
-						timelineInstance.goToId(idx.toString());
-					});
-				});
+				function showSlide(index) {
+					// 1. Swap Active Text Panels
+					$('.card-panel').removeClass('active');
+					$('#panel-' + index).addClass('active');
 
-			// 6. Monitor Timeline Shifts to Swap Panels and Panning Coordinates
-				let currentIdx = 0;
+					// 2. Highlight Timeline Year Buttons
+					$('.timeline-node').removeClass('active-node');
+					$('#node-' + index).addClass('active-node');
 
-				function showPanel(index) {
-					// Hide all panels
-					$('.card-panel').hide();
-					// Show only the selected panel
-					$('#panel-' + index).show();
-					
-					// Move map to the matching target city
-					const target = tcgHistoryEvents[index];
-					map.flyTo([target.location.lat, target.location.lng], 6);
-					if (systemMapMarkers[index]) {
-						systemMapMarkers[index].openPopup();
-					}
-					currentIdx = index;
+					// 3. Move Map Focus
+					map.flyTo([locations[index].lat, locations[index].lng], 6);
+					markers[index].openPopup();
+
+					activeIndex = index;
 				}
 
-				// When bottom TimelineJS line is clicked/switched
-				timelineInstance.on('change', function(payload) {
-					const activeIndex = parseInt(payload.unique_id);
-					showPanel(activeIndex);
+				// Wire Up Template Next Buttons Action
+				$('.next-btn').on('click', function(e) {
+					e.preventDefault();
+					let nextIndex = (activeIndex + 1) % locations.length;
+					showSlide(nextIndex);
 				});
 
-				// When Right arrow button is clicked
-				$('#next-arrow').on('click', function() {
-					let nextIdx = (currentIdx + 1) % tcgHistoryEvents.length;
-					timelineInstance.goToId(nextIdx.toString());
-					showPanel(nextIdx);
+				// Wire Up Template Back Buttons Action
+				$('.prev-btn').on('click', function(e) {
+					e.preventDefault();
+					let prevIndex = (activeIndex - 1 + locations.length) % locations.length;
+					showSlide(prevIndex);
 				});
 
-				// When Left arrow button is clicked
-				$('#prev-arrow').on('click', function() {
-					let prevIdx = (currentIdx - 1 + tcgHistoryEvents.length) % tcgHistoryEvents.length;
-					timelineInstance.goToId(prevIdx.toString());
-					showPanel(prevIdx);
+				// Wire Up Bottom Horizontal Year Node Clicks Action
+				$('.timeline-node').on('click', function() {
+					let nodeIndex = parseInt(this.id.split('-')[1]);
+					showSlide(nodeIndex);
 				});
 
-				// Constantly monitor map container layout bounds
-				setInterval(() => { map.invalidateSize(); }, 500);
+				// Trigger first panel camera placement instantly
+				showSlide(0);
+
+				// Force render map grid tiles layer bounds loop
+				setInterval(() => { map.invalidateSize(); }, 400);
+			});
+		</script>
+	</body>
+</html>
