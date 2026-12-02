@@ -181,89 +181,73 @@
 						</div>
 
 
-						<!-- UNIVERSAL SHARED POOL BALANCER ENGINE -->
-		<script>
-			let bootBalancerCheck = setInterval(function() {
-				// Smart check: looks for any of your common naming formats
-				let hasSliders = document.getElementById('slider-0') || 
-				                 document.getElementById('slider-input-0') || 
-				                 document.getElementById('slider-node-0');
-				if (!hasSliders) return;
+						<script>
+			// We look for your sliders every 100 milliseconds to bypass theme delays
+			let bootCheckLoop = setInterval(function() {
+				// Verify that our targets exist on the live screen layout
+				if (document.getElementById('slider-0') === null) return;
 				
-				clearInterval(bootBalancerCheck);
-				startSharedPoolBalancer();
+				// Once found, stop the loop and boot the engine instantly!
+				clearInterval(bootCheckLoop);
+				initializeBalancerEngine();
 			}, 100);
 
-			function startSharedPoolBalancer() {
-				const TOTAL_POOL_CAP = 3000000;
-				let poolValues =;
+			function initializeBalancerEngine() {
+				const POOL_CAP = 3000000;
+				let barValues = [1000000, 500000, 500000, 500000, 500000];
 
-				// Detect exactly what ID format your HTML is using
-				let inputPrefix = 'slider-';
-				let fillPrefix = 'live-fill-';
-				let valPrefix = 'live-val-';
-
-				if (document.getElementById('slider-input-0')) {
-					inputPrefix = 'slider-input-';
-					fillPrefix = 'bar-fill-';
-					valPrefix = 'val-display-';
-				} else if (document.getElementById('slider-node-0')) {
-					inputPrefix = 'slider-node-';
-					fillPrefix = 'fill-bar-';
-					valPrefix = 'label-val-';
-				}
-
-				function computeAllocations(changedIndex) {
-					let draggedValue = poolValues[changedIndex];
-					let remainderTarget = TOTAL_POOL_CAP - draggedValue;
+				function balanceSliders(changedIndex) {
+					let activeVal = barValues[changedIndex];
+					let remainderTarget = POOL_CAP - activeVal;
 
 					let otherIndices = [0, 1, 2, 3, 4].filter(idx => idx !== changedIndex);
 					let sumOthers = 0;
-					otherIndices.forEach(idx => { sumOthers += poolValues[idx]; });
+					otherIndices.forEach(idx => { sumOthers += barValues[idx]; });
 
 					otherIndices.forEach((idx, i) => {
 						if (sumOthers > 0) {
-							let splitRatio = poolValues[idx] / sumOthers;
+							let splitRatio = barValues[idx] / sumOthers;
 							if (i === otherIndices.length - 1) {
-								let currentSum = draggedValue;
-								for (let j = 0; j < i; j++) { currentSum += poolValues[otherIndices[j]]; }
-								poolValues[idx] = TOTAL_POOL_CAP - currentSum;
+								let currentTotal = activeVal;
+								for (let j = 0; j < i; j++) { currentTotal += barValues[otherIndices[j]]; }
+								barValues[idx] = POOL_CAP - currentTotal;
 							} else {
-								poolValues[idx] = Math.round(remainderTarget * splitRatio);
+								barValues[idx] = Math.round(remainderTarget * splitRatio);
 							}
 						} else {
-							poolValues[idx] = Math.round(remainderTarget / 4);
+							barValues[idx] = Math.round(remainderTarget / 4);
 						}
 					});
 
-					// Push the calculations back to the HTML elements safely
 					for (let i = 0; i < 5; i++) {
-						let label = document.getElementById(`${valPrefix}${i}`);
-						let fill = document.getElementById(`${fillPrefix}${i}`);
-						let slider = document.getElementById(`${inputPrefix}${i}`);
+						let labelElement = document.getElementById(`live-val-${i}`);
+						let fillElement = document.getElementById(`live-fill-${i}`);
+						let sliderElement = document.getElementById(`slider-${i}`);
 
-						if (label) label.innerText = '$' + poolValues[i].toLocaleString();
-						if (slider) slider.value = poolValues[i];
-						if (fill) {
-							let heightPct = (poolValues[i] / TOTAL_POOL_CAP) * 100;
-							fill.style.height = heightPct + '%';
+						if (labelElement) {
+							labelElement.innerText = '$' + barValues[i].toLocaleString();
+						}
+						if (fillElement) {
+							let fillPercentage = (barValues[i] / POOL_CAP) * 100;
+							fillElement.style.height = fillPercentage + '%';
+						}
+						if (sliderElement) {
+							sliderElement.value = barValues[i];
 						}
 					}
 				}
 
-				// Bind input slider events dynamically
 				for (let i = 0; i < 5; i++) {
-					let el = document.getElementById(`${inputPrefix}${i}`);
+					let el = document.getElementById(`slider-${i}`);
 					if (el) {
 						el.addEventListener('input', function() {
-							poolValues[i] = parseInt(this.value);
-							computeAllocations(i);
+							barValues[i] = parseInt(this.value);
+							balanceSliders(i);
 						});
 					}
 				}
 
-				// Run an initial boot render loop to lock heights
-				computeAllocations(0);
+				balanceSliders(0);
 			}
 		</script>
 
