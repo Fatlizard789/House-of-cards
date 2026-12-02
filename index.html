@@ -184,93 +184,112 @@
 								<!-- UNIVERSAL SHARED POOL BALANCER ENGINE -->
 				<!-- UNIVERSAL VALUE DISTRIBUTION BALANCER ENGINE -->
 		<script>
-			let bootBalancerCheck = setInterval(function() {
-				// Smart check: looks for any of your common naming formats
-				let hasSliders = document.getElementById('slider-0') || 
-				                 document.getElementById('slider-input-0') || 
-				                 document.getElementById('slider-node-0');
-				if (!hasSliders) return;
-				
-				clearInterval(bootBalancerCheck);
-				startSharedPoolBalancer();
-			}, 100);
+	let bootBalancerCheck = setInterval(function() {
+		let hasSliders = document.getElementById('slider-0') ||
+		                 document.getElementById('slider-input-0') ||
+		                 document.getElementById('slider-node-0');
+		if (!hasSliders) return;
 
-			function startSharedPoolBalancer() {
-				const TOTAL_POOL_CAP = 3000000;
-				// Pre-filled starting values so your script never freezes
-				let poolValues = [600000, 600000, 600000, 600000, 600000];
+		clearInterval(bootBalancerCheck);
+		startSharedPoolBalancer();
+	}, 100);
 
-				// Automatically detects exactly what ID format your HTML elements are using
-				let inputPrefix = 'slider-';
-				let fillPrefix = 'live-fill-';
-				let valPrefix = 'live-val-';
+	function startSharedPoolBalancer() {
+		const TOTAL_POOL_CAP = 3000000;
+		let poolValues = [600000, 600000, 600000, 600000, 600000];
 
-				if (document.getElementById('slider-input-0')) {
-					inputPrefix = 'slider-input-';
-					fillPrefix = 'bar-fill-';
-					valPrefix = 'val-display-';
-				} else if (document.getElementById('slider-node-0')) {
-					inputPrefix = 'slider-node-';
-					fillPrefix = 'fill-bar-';
-					valPrefix = 'label-val-';
-				}
+		// Edit these prices to whatever you like
+		const EQUIVALENTS = [
+			{ icon: '🍔', name: 'burgers', price: 5 },
+			{ icon: '🥤', name: 'cokes',   price: 2 },
+			{ icon: '📱', name: 'phones',  price: 1000 },
+			{ icon: '🚗', name: 'cars',    price: 35000 },
+			{ icon: '🏠', name: 'houses',  price: 400000 }
+		];
 
-				function computeAllocations(changedIndex) {
-					let draggedValue = poolValues[changedIndex];
-					let remainderTarget = TOTAL_POOL_CAP - draggedValue;
+		function equivalentsHTML(value) {
+			return EQUIVALENTS.map(function(e) {
+				let count = value / e.price;
+				// Whole numbers for cheap items, one decimal for big-ticket items
+				let text = e.price >= 10000
+					? count.toLocaleString(undefined, { maximumFractionDigits: 1 })
+					: Math.floor(count).toLocaleString();
+				return e.icon + ' ' + text + ' ' + e.name;
+			}).join('<br>');
+		}
 
-					let otherIndices = [0, 1, 2, 3, 4].filter(idx => idx !== changedIndex);
-					let sumOthers = 0;
-					otherIndices.forEach(idx => { sumOthers += poolValues[idx]; });
+		let inputPrefix = 'slider-';
+		let fillPrefix = 'live-fill-';
+		let valPrefix = 'live-val-';
 
-					otherIndices.forEach((idx, i) => {
-						if (sumOthers > 0) {
-							let splitRatio = poolValues[idx] / sumOthers;
-							if (i === otherIndices.length - 1) {
-								let currentSum = draggedValue;
-								for (let j = 0; j < i; j++) { currentSum += poolValues[otherIndices[j]]; }
-								poolValues[idx] = TOTAL_POOL_CAP - currentSum;
-							} else {
-								poolValues[idx] = Math.round(remainderTarget * splitRatio);
-							}
-						} else {
-							poolValues[idx] = Math.round(remainderTarget / 4);
-						}
-					});
+		if (document.getElementById('slider-input-0')) {
+			inputPrefix = 'slider-input-';
+			fillPrefix = 'bar-fill-';
+			valPrefix = 'val-display-';
+		} else if (document.getElementById('slider-node-0')) {
+			inputPrefix = 'slider-node-';
+			fillPrefix = 'fill-bar-';
+			valPrefix = 'label-val-';
+		}
 
-					// Push the calculations back to the HTML elements safely
-					for (let i = 0; i < 5; i++) {
-						let label = document.getElementById(`${valPrefix}${i}`);
-						let fill = document.getElementById(`${fillPrefix}${i}`);
-						let slider = document.getElementById(`${inputPrefix}${i}`);
+		function computeAllocations(changedIndex) {
+			let draggedValue = poolValues[changedIndex];
+			let remainderTarget = TOTAL_POOL_CAP - draggedValue;
 
-						if (slider) slider.value = poolValues[i];
-						if (fill) {
-							let heightPct = (poolValues[i] / TOTAL_POOL_CAP) * 100;
-							fill.style.height = heightPct + '%';
-						}
-						if (label) {
-							// Restored to return original dollar signs
-							label.innerText = '$' + poolValues[i].toLocaleString();
-						}
+			let otherIndices = [0, 1, 2, 3, 4].filter(idx => idx !== changedIndex);
+			let sumOthers = 0;
+			otherIndices.forEach(idx => { sumOthers += poolValues[idx]; });
+
+			otherIndices.forEach((idx, i) => {
+				if (sumOthers > 0) {
+					let splitRatio = poolValues[idx] / sumOthers;
+					if (i === otherIndices.length - 1) {
+						let currentSum = draggedValue;
+						for (let j = 0; j < i; j++) { currentSum += poolValues[otherIndices[j]]; }
+						poolValues[idx] = TOTAL_POOL_CAP - currentSum;
+					} else {
+						poolValues[idx] = Math.round(remainderTarget * splitRatio);
 					}
+				} else {
+					poolValues[idx] = Math.round(remainderTarget / 4);
 				}
+			});
 
-				// Bind input slider events dynamically based on detected prefixes
-				for (let i = 0; i < 5; i++) {
-					let el = document.getElementById(`${inputPrefix}${i}`);
-					if (el) {
-						el.addEventListener('input', function() {
-							poolValues[i] = parseInt(this.value);
-							computeAllocations(i);
-						});
-					}
+			for (let i = 0; i < 5; i++) {
+				let label = document.getElementById(`${valPrefix}${i}`);
+				let fill = document.getElementById(`${fillPrefix}${i}`);
+				let slider = document.getElementById(`${inputPrefix}${i}`);
+
+				if (slider) slider.value = poolValues[i];
+				if (fill) fill.style.height = (poolValues[i] / TOTAL_POOL_CAP) * 100 + '%';
+				if (label) label.innerText = '$' + poolValues[i].toLocaleString();
+
+				// Equivalents box: uses #equiv-0..4 if you add them,
+				// otherwise it creates one under the value label automatically
+				let eq = document.getElementById(`equiv-${i}`);
+				if (!eq && label && label.parentNode) {
+					eq = document.createElement('div');
+					eq.id = `equiv-${i}`;
+					eq.style.cssText = 'font-size:11px;line-height:1.5;opacity:.85;margin-top:4px;';
+					label.parentNode.appendChild(eq);
 				}
-
-				// Run an initial boot render loop to lock starting configuration balances
-				computeAllocations(0);
+				if (eq) eq.innerHTML = equivalentsHTML(poolValues[i]);
 			}
-		</script>
+		}
+
+		for (let i = 0; i < 5; i++) {
+			let el = document.getElementById(`${inputPrefix}${i}`);
+			if (el) {
+				el.addEventListener('input', function() {
+					poolValues[i] = parseInt(this.value);
+					computeAllocations(i);
+				});
+			}
+		}
+
+		computeAllocations(0);
+	}
+</script>
 
 
 
