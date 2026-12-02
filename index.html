@@ -104,59 +104,128 @@
 					</div>
 					<a href="#three" class="goto-next scrolly">Next</a>
 				</section>
-				<!-- ========================================== -->
-						<!--      STANDARD STATIC VISUAL BAR CHART      -->
-						<!-- ========================================== -->
-						<div style="background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 2em 1.5em; margin-top: 2em; box-sizing: border-box;">
+						<!-- CHART -->
+						<div style="background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 2em 1.5em; margin-top: 2em; box-sizing: border-box; width: 100%;">
 							
-							<!-- Chart Header Title -->
+							<!-- Chart Title -->
 							<div style="text-align: center; margin-bottom: 2em;">
-								<h3 style="color: #fff; margin: 0; font-size: 1.1em; font-weight: bold; letter-spacing: 0.05em;">Value Distribution ($3,000,000 Total Pool)</h3>
+								<h3 style="color: #fff; margin: 0; font-size: 1.1em; font-weight: bold; letter-spacing: 0.05em; border-bottom: none; padding-bottom: 0;">Value Distribution ($3,000,000 Total Pool)</h3>
 							</div>
 
-							<!-- Vertical Bars Graphical Grid Area -->
-							<div style="display: flex; justify-content: space-around; align-items: flex-end; height: 200px; border-bottom: 2px solid rgba(255, 255, 255, 0.2); padding-bottom: 5px; margin: 0 auto; max-width: 90%;">
+							<!-- Vertical Bars Area -->
+							<div style="display: flex; justify-content: space-around; align-items: flex-end; height: 220px; border-bottom: 2px solid rgba(255, 255, 255, 0.2); padding-bottom: 5px; margin: 0 auto; width: 100%;">
 								
-								<!-- Column 1: Black Lotus -->
-								<div style="display: flex; flex-direction: column; align-items: center; width: 25%; height: 100%; justify-content: flex-end;">
-									<span style="color: #fff; font-weight: bold; font-size: 0.85em; margin-bottom: 8px;">$2,000,000</span>
-									<div style="background: #007bff; width: 100%; max-width: 50px; height: 66%; border-radius: 3px 3px 0 0; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+								<!-- Column 1 -->
+								<div style="display: flex; flex-direction: column; align-items: center; width: 18%; height: 100%; justify-content: flex-end;">
+									<span id="live-val-0" style="color: #fff; font-weight: bold; font-size: 0.8em; margin-bottom: 8px;">$1,000,000</span>
+									<div style="width: 100%; max-width: 45px; background: rgba(255,255,255,0.05); height: 150px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+										<div id="live-fill-0" style="position: absolute; bottom: 0; left: 0; right: 0; background: #007bff; height: 33.33%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
+										<input type="range" class="chart-slider" id="slider-0" min="0" max="3000000" value="1000000" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 1; cursor: pointer; writing-mode: vertical-lr; direction: rtl;">
+									</div>
+									<h5 style="color: #bbb; margin: 10px 0 0 0; font-size: 0.7em; text-transform: uppercase; font-weight: 600; text-align: center; white-space: nowrap;">Lotus</h5>
 								</div>
 
-								<!-- Column 2:bob -->
-								<div style="display: flex; flex-direction: column; align-items: center; width: 25%; height: 100%; justify-content: flex-end;">
-									<span style="color: #fff; font-weight: bold; font-size: 0.85em; margin-bottom: 8px;">$750,000</span>
-									<div style="background: #007bff; width: 100%; max-width: 50px; height: 25%; border-radius: 3px 3px 0 0; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+								<!-- Column 2 -->
+								<div style="display: flex; flex-direction: column; align-items: center; width: 18%; height: 100%; justify-content: flex-end;">
+									<span id="live-val-1" style="color: #fff; font-weight: bold; font-size: 0.8em; margin-bottom: 8px;">$500,000</span>
+									<div style="width: 100%; max-width: 45px; background: rgba(255,255,255,0.05); height: 150px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+										<div id="live-fill-1" style="position: absolute; bottom: 0; left: 0; right: 0; background: #007bff; height: 16.66%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
+										<input type="range" class="chart-slider" id="slider-1" min="0" max="3000000" value="500000" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 1; cursor: pointer; writing-mode: vertical-lr; direction: rtl;">
+									</div>
+									<h5 style="color: #bbb; margin: 10px 0 0 0; font-size: 0.7em; text-transform: uppercase; font-weight: 600; text-align: center; white-space: nowrap;">Logoman</h5>
 								</div>
 
-								<!-- Column 3: bob -->
-								<div style="display: flex; flex-direction: column; align-items: center; width: 25%; height: 100%; justify-content: flex-end;">
-									<span style="color: #fff; font-weight: bold; font-size: 0.85em; margin-bottom: 8px;">$250,000</span>
-									<div style="background: #007bff; width: 100%; max-width: 50px; height: 9%; border-radius: 3px 3px 0 0; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+								<!-- Column 3 -->
+								<div style="display: flex; flex-direction: column; align-items: center; width: 18%; height: 100%; justify-content: flex-end;">
+									<span id="live-val-2" style="color: #fff; font-weight: bold; font-size: 0.8em; margin-bottom: 8px;">$500,000</span>
+									<div style="width: 100%; max-width: 45px; background: rgba(255,255,255,0.05); height: 150px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+										<div id="live-fill-2" style="position: absolute; bottom: 0; left: 0; right: 0; background: #007bff; height: 16.66%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
+										<input type="range" class="chart-slider" id="slider-2" min="0" max="3000000" value="500000" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 1; cursor: pointer; writing-mode: vertical-lr; direction: rtl;">
+									</div>
+									<h5 style="color: #bbb; margin: 10px 0 0 0; font-size: 0.7em; text-transform: uppercase; font-weight: 600; text-align: center; white-space: nowrap;">Liquids</h5>
 								</div>
-							
-							<!-- Column 4: bob -->
-								<div style="display: flex; flex-direction: column; align-items: center; width: 25%; height: 100%; justify-content: flex-end;">
-									<span style="color: #fff; font-weight: bold; font-size: 0.85em; margin-bottom: 8px;">$250,000</span>
-									<div style="background: #007bff; width: 100%; max-width: 50px; height: 9%; border-radius: 3px 3px 0 0; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+
+								<!-- Column 4 -->
+								<div style="display: flex; flex-direction: column; align-items: center; width: 18%; height: 100%; justify-content: flex-end;">
+									<span id="live-val-3" style="color: #fff; font-weight: bold; font-size: 0.8em; margin-bottom: 8px;">$500,000</span>
+									<div style="width: 100%; max-width: 45px; background: rgba(255,255,255,0.05); height: 150px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+										<div id="live-fill-3" style="position: absolute; bottom: 0; left: 0; right: 0; background: #007bff; height: 16.66%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
+										<input type="range" class="chart-slider" id="slider-3" min="0" max="3000000" value="500000" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 1; cursor: pointer; writing-mode: vertical-lr; direction: rtl;">
+									</div>
+									<h5 style="color: #bbb; margin: 10px 0 0 0; font-size: 0.7em; text-transform: uppercase; font-weight: 600; text-align: center; white-space: nowrap;">Retail</h5>
 								</div>
-			
-							<!-- Column 5: bob -->
-								<div style="display: flex; flex-direction: column; align-items: center; width: 25%; height: 100%; justify-content: flex-end;">
-									<span style="color: #fff; font-weight: bold; font-size: 0.85em; margin-bottom: 8px;">$250,000</span>
-									<div style="background: #007bff; width: 100%; max-width: 50px; height: 9%; border-radius: 3px 3px 0 0; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+
+								<!-- Column 5 -->
+								<div style="display: flex; flex-direction: column; align-items: center; width: 18%; height: 100%; justify-content: flex-end;">
+									<span id="live-val-4" style="color: #fff; font-weight: bold; font-size: 0.8em; margin-bottom: 8px;">$500,000</span>
+									<div style="width: 100%; max-width: 45px; background: rgba(255,255,255,0.05); height: 150px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+										<div id="live-fill-4" style="position: absolute; bottom: 0; left: 0; right: 0; background: #007bff; height: 16.66%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
+										<input type="range" class="chart-slider" id="slider-4" min="0" max="3000000" value="500000" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 1; cursor: pointer; writing-mode: vertical-lr; direction: rtl;">
+									</div>
+									<h5 style="color: #bbb; margin: 10px 0 0 0; font-size: 0.75em; text-transform: uppercase; font-weight: 600; text-align: center; white-space: nowrap;">Scalpers</h5>
 								</div>
 
 							</div>
 
 							<!-- Horizontal X-Axis Text Labels -->
-							<div style="display: flex; justify-content: space-around; margin: 12px auto 0 auto; max-width: 90%; text-align: center;">
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 25%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Black Lotus</span>
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 25%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 25%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 25%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 25%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
+							<div style="display: flex; justify-content: space-around; margin: 12px auto 0 auto; width: 100%; text-align: center;">
+								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Black Lotus</span>
+								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
+								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
+								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
+								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Bob</span>
 							</div>
+
+						</div>
+						<!-- ========================================== -->
+
+		<!-- BALANCING ENGINE SCRIPT (Put this directly below the box inside your code) -->
+		<script>
+			window.addEventListener('load', function() {
+				if (typeof $ === 'undefined') return;
+
+				const POOL_CAP = 3000000;
+				let barValues =; // COMPLETE VALID ARRAY DEFINITION
+
+				function balanceSliders(changedIndex) {
+					let activeVal = barValues[changedIndex];
+					let remainderTarget = POOL_CAP - activeVal;
+
+					let otherIndices = [0, 1, 2, 3, 4].filter(idx => idx !== changedIndex);
+					let sumOthers = 0;
+					otherIndices.forEach(idx => { sumOthers += barValues[idx]; });
+
+					otherIndices.forEach((idx, i) => {
+						if (sumOthers > 0) {
+							let splitRatio = barValues[idx] / sumOthers;
+							if (i === otherIndices.length - 1) {
+								let currentTotal = activeVal;
+								for (let j = 0; j < i; j++) { currentTotal += barValues[otherIndices[j]]; }
+								barValues[idx] = POOL_CAP - currentTotal;
+							} else {
+								barValues[idx] = Math.round(remainderTarget * splitRatio);
+							}
+						} else {
+							barValues[idx] = Math.round(remainderTarget / 4);
+						}
+					});
+
+					for (let i = 0; i < 5; i++) {
+						document.getElementById(`live-val-${i}`).innerText = '$' + barValues[i].toLocaleString();
+						let fillPercentage = (barValues[i] / POOL_CAP) * 100;
+						document.getElementById(`live-fill-${i}`).style.height = fillPercentage + '%';
+						document.getElementById(`slider-${i}`).value = barValues[i];
+					}
+				}
+
+				$('.chart-slider').on('input', function() {
+					let index = parseInt(this.id.split('-')[1]);
+					barValues[index] = parseInt($(this).val());
+					balanceSliders(index);
+				});
+			});
+		</script>
+
 
 						</div>
 						<!-- ========================================== -->
