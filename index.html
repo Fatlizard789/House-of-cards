@@ -11,9 +11,21 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload landing">
-		<div id="page-wrapper">
+		<style>
+			/* Let spotlight sections grow instead of clipping text */
+			section.spotlight {
+				height: auto;
+				min-height: 100vh;
+				overflow: visible;
+			}
+			section.spotlight .content {
+				height: auto;
+				overflow: visible;
+				padding-bottom: 6em; /* keeps text clear of the "Next" arrow */
+			}</style>
+				</head>
+				<body class="is-preload landing">
+					<div id="page-wrapper">
 
 			<!-- Header -->
 				<header id="header">
