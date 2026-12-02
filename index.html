@@ -171,11 +171,11 @@
 
 							<!-- Horizontal X-Axis Text Labels -->
 							<div style="display: flex; justify-content: space-around; margin: 12px auto 0 auto; width: 100%; text-align: center;">
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Coke</span>
-								<span style="color: #bbb; font-size: 0.75em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Burgers</span>
-								<span style="color: #bbb; font-size: 15em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Phones</span>
-								<span style="color: #bbb; font-size: 15em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Cars</span>
-								<span style="color: #bbb; font-size: 15em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Houses</span>
+								<span style="color: #bbb; font-size: 1em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Coke</span>
+								<span style="color: #bbb; font-size: 1em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Burgers</span>
+								<span style="color: #bbb; font-size: 1em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Phones</span>
+								<span style="color: #bbb; font-size: 1em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Cars</span>
+								<span style="color: #bbb; font-size: 1em; font-weight: bold; width: 18%; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase;">Houses</span>
 							</div>
 
 						</div>
@@ -268,7 +268,7 @@
 				if (!eq && label && label.parentNode) {
 					eq = document.createElement('div');
 					eq.id = `equiv-${i}`;
-					eq.style.cssText = 'font-size:11px;line-height:1.5;opacity:.85;margin-top:4px;';
+					eq.style.cssText = 'font-size:1.3em;line-height:1.5;opacity:.85;margin-top:4px;';
 					label.parentNode.appendChild(eq);
 				}
 				if (eq) eq.innerHTML = equivalentsHTML(i, poolValues[i]);
