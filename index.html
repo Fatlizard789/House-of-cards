@@ -11,7 +11,6 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href="https://unpkg.com" />
 	</head>
 	<body class="is-preload landing">
 		<div id="page-wrapper">
@@ -89,53 +88,9 @@
 					<a href="#two" class="goto-next scrolly">Next</a>
 				</section>
 
-						<!-- Two -->
+			<!-- Two -->
 				<section id="two" class="spotlight style2 right">
-					<!-- Visual Balance Interface Canvas Window Panel Box -->
-						<div style="width: 50%; background: #1c1d26; padding: 3em 2em; display: flex; flex-direction: column; justify-content: center; min-height: 450px; box-sizing: border-box;">	
-							
-						<!-- Header Pool Display Panel tracker -->
-						<div style="text-align: center; margin-bottom: 1.5em; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1em;">
-							<h3 style="color: #fff; margin: 0; font-size: 0.9em; letter-spacing: 0.1em; text-transform: uppercase;">Total TCG Allocation Pool</h3>
-							<h2 style="color: #e44c65; font-size: 2.2em; font-weight: 800; margin: 5px 0 0 0;">$<span id="total-pool-tracker">3,000,000</span></h2>
-						</div>
-
-						<!-- Vertical Sliders Columns Grid Layout Row -->
-						<div style="display: flex; justify-content: space-around; align-items: flex-end; height: 250px; position: relative; padding: 0 10px;">
-							
-							<!-- COLUMN A: BLACK LOTUS -->
-							<div style="display: flex; flex-direction: column; align-items: center; width: 30%; height: 100%; justify-content: flex-end;">
-								<span id="val-display-0" style="color: #fff; font-weight: bold; font-size: 0.9em; margin-bottom: 8px;">$1,000,000</span>
-								<div style="width: 100%; background: rgba(255,255,255,0.05); height: 180px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
-									<div id="bar-fill-0" style="position: absolute; bottom: 0; width: 100%; background: #e44c65; height: 33.33%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
-									<input type="range" id="slider-input-0" min="0" max="3000000" value="1000000" style="position: absolute; bottom: 0; width: 180px; height: 100%; top:0; left:50%; transform: translateX(-50%) rotate(-90deg); opacity: 0; cursor: pointer;">
-								</div>
-								<h4 style="color: #aaa; margin: 10px 0 0 0; font-size: 0.8em; text-transform: uppercase; font-weight: 600;">Black Lotus</h4>
-							</div>
-
-							<!-- COLUMN B: DUAL LOGOMAN -->
-							<div style="display: flex; flex-direction: column; align-items: center; width: 30%; height: 100%; justify-content: flex-end;">
-								<span id="val-display-1" style="color: #fff; font-weight: bold; font-size: 0.9em; margin-bottom: 8px;">$1,000,000</span>
-								<div style="width: 100%; background: rgba(255,255,255,0.05); height: 180px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
-									<div id="bar-fill-1" style="position: absolute; bottom: 0; width: 100%; background: #4682b4; height: 33.33%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
-									<input type="range" id="slider-input-1" min="0" max="3000000" value="1000000" style="position: absolute; bottom: 0; width: 180px; height: 100%; top:0; left:50%; transform: translateX(-50%) rotate(-90deg); opacity: 0; cursor: pointer;">
-								</div>
-								<h4 style="color: #aaa; margin: 10px 0 0 0; font-size: 0.8em; text-transform: uppercase; font-weight: 600;">Dual Logoman</h4>
-							</div>
-
-							<!-- COLUMN C: SCALPER MARKET -->
-							<div style="display: flex; flex-direction: column; align-items: center; width: 30%; height: 100%; justify-content: flex-end;">
-								<span id="val-display-2" style="color: #fff; font-weight: bold; font-size: 0.9em; margin-bottom: 8px;">$1,000,000</span>
-								<div style="width: 100%; background: rgba(255,255,255,0.05); height: 180px; position: relative; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
-									<div id="bar-fill-2" style="position: absolute; bottom: 0; width: 100%; background: #2e8b57; height: 33.33%; border-radius: 0 0 3px 3px; transition: height 0.05s linear;"></div>
-									<input type="range" id="slider-input-2" min="0" max="3000000" value="1000000" style="position: absolute; bottom: 0; width: 180px; height: 100%; top:0; left:50%; transform: translateX(-50%) rotate(-90deg); opacity: 0; cursor: pointer;">
-								</div>
-								<h4 style="color: #aaa; margin: 10px 0 0 0; font-size: 0.8em; text-transform: uppercase; font-weight: 600;">Market Liquids</h4>
-							</div>
-
-						</div>
-
-					</div>
+					<span class="image fit main"><img src="images/original-black-lotus-art-on-display-at-auckland-card-show-v0-2ynpszffj7kh1.webp" alt="" /></span>
 					<div class="content">
 						<header>
 							<h2>Scarcity and Greed</h2>
@@ -148,138 +103,6 @@
 						   forcing hobbyists to pay thier prices.</p>
 					</div>
 					<a href="#three" class="goto-next scrolly">Next</a>
-				</section>
-
-				<!-- BALANCING SIMULATION SCRIPT ENGINE LOGIC -->
-				<script src="https://jquery.com"></script>
-				<script>
-					$(document).ready(function() {
-						const TOTAL_CAP = 3000000;
-						let values =; // Starts perfectly split at $1M each
-
-						function updateInterface(changedIndex) {
-							// 1. Calculate how much room remains in the pool outside the dragged column
-							let fixedVal = values[changedIndex];
-							let remainderTarget = TOTAL_CAP - fixedVal;
-
-							// 2. Track indices of the other columns that need to adjust
-							let otherIndices = [0, 1, 2].filter(idx => idx !== changedIndex);
-							let sumOthers = values[otherIndices[0]] + values[otherIndices[1]];
-
-							// 3. Balance the remaining values proportionally
-							if (sumOthers > 0) {
-								let ratio0 = values[otherIndices[0]] / sumOthers;
-								values[otherIndices[0]] = Math.round(remainderTarget * ratio0);
-								values[otherIndices[1]] = remainderTarget - values[otherIndices[0]];
-							} else {
-								// If others were zero, split the remainder evenly
-								values[otherIndices[0]] = Math.round(remainderTarget / 2);
-								values[otherIndices[1]] = remainderTarget - values[otherIndices[0]];
-							}
-
-							// 4. Update the visual DOM layers (Bar heights, Input ranges, and text tags)
-							for (let i = 0; i < 3; i++) {
-								// Set formatting style texts
-								$(`#val-display-${i}`).text('$' + values[i].toLocaleString());
-								// Set inner graphic progress fills
-								let percentage = (values[i] / TOTAL_CAP) * 100;
-								$(`#bar-fill-${i}`).css('height', percentage + '%');
-								// Sync range elements
-								$(`#slider-input-${i}`).val(values[i]);
-							}
-						}
-
-						// Bind real-time inputs tracking to all range sliders
-						$('input[type="range"]').on('input', function() {
-							let activeIdx = parseInt(this.id.split('-')[2]);
-							let currentSliderVal = parseInt($(this).val());
-							
-							values[activeIdx] = currentSliderVal;
-							updateInterface(activeIdx);
-						});
-					});
-				</script>
-
-
-			<!-- Three -->
-				<section id="three" class="spotlight style3 left">
-					<span class="image fit main bottom"><img src="images/maxresdefault.jpg" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>Production Limits</h2>
-							<p>Why doesn't the industry just mass produce to drop the prices?</p>
-						</header>
-						<p>Making trading cards arent as simple as cutting cardboard and printing a image. They are made through a complex process that gives it the high quailty shine that is unique to the trading card world. 
-						   In addition there are only a handful of specialized, high-security printing facilities in the world that are capable of producing these cards. With hundreds of different companies fighting over securing
-						   production schedules in these facilities it creates supply shortages. And the publishers only print orders that are placed by distributor and retailers that were made months before so they cannot simply print
-						   more if the demand is higher than expected they would have make another order that could take 6 - 12 months. </p>
-					</div>
-					<a href="#four" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Four -->
-				<section id="four" class="wrapper style1 special fade-up">
-					<div class="container">
-						<header class="major">
-							<h2>Accumsan sed tempus adipiscing blandit</h2>
-							<p>Iaculis ac volutpat vis non enim gravida nisi faucibus posuere arcu consequat</p>
-						</header>
-						<div class="box alt">
-							<div class="row gtr-uniform">
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-chart-area"></span>
-									<h3>Ipsum sed commodo</h3>
-									<p>Feugiat accumsan lorem eu ac lorem amet accumsan donec. Blandit orci porttitor.</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-comment"></span>
-									<h3>Eleifend lorem ornare</h3>
-									<p>Feugiat accumsan lorem eu ac lorem amet accumsan donec. Blandit orci porttitor.</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-flask"></span>
-									<h3>Cubilia cep lobortis</h3>
-									<p>Feugiat accumsan lorem eu ac lorem amet accumsan donec. Blandit orci porttitor.</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-paper-plane"></span>
-									<h3>Non semper interdum</h3>
-									<p>Feugiat accumsan lorem eu ac lorem amet accumsan donec. Blandit orci porttitor.</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-file"></span>
-									<h3>Odio laoreet accumsan</h3>
-									<p>Feugiat accumsan lorem eu ac lorem amet accumsan donec. Blandit orci porttitor.</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-lock"></span>
-									<h3>Massa arcu accumsan</h3>
-									<p>Feugiat accumsan lorem eu ac lorem amet accumsan donec. Blandit orci porttitor.</p>
-								</section>
-							</div>
-						</div>
-						<footer class="major">
-							<ul class="actions special">
-								<li><a href="#" class="button">Magna sed feugiat</a></li>
-							</ul>
-						</footer>
-					</div>
-				</section>
-
-			<!-- Five -->
-				<section id="five" class="wrapper style2 special fade">
-					<div class="container">
-						<header>
-							<h2>Magna faucibus lorem diam</h2>
-							<p>Ante metus praesent faucibus ante integer id accumsan eleifend</p>
-						</header>
-						<form method="post" action="#" class="cta">
-							<div class="row gtr-uniform gtr-50">
-								<div class="col-8 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Your Email Address" /></div>
-								<div class="col-4 col-12-xsmall"><input type="submit" value="Get Started" class="fit primary" /></div>
-							</div>
-						</form>
-					</div>
 				</section>
 
 			<!-- Footer -->
@@ -300,7 +123,6 @@
 		</div>
 
 		<!-- Scripts -->
-			<script src="https://unpkg.com"></script>
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrolly.min.js"></script>
 			<script src="assets/js/jquery.dropotron.min.js"></script>
