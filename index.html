@@ -237,18 +237,27 @@
 					}
 				}
 
+				const ITEM_PRICES = [
+				    2.50,       // Column 0: Coke ($2.50 per bottle)
+				    6.00,       // Column 1: Burgers ($6.00 per burger)
+				    1000.00,    // Column 2: Phones ($1,000 per phone)
+				    30000.00,   // Column 3: Cars ($30,000 per car)
+				    400000.00   // Column 4: Houses ($400,000 per house)
+				];
+				
 				for (let i = 0; i < 5; i++) {
-					let el = document.getElementById(`slider-${i}`);
-					if (el) {
-						el.addEventListener('input', function() {
-							barValues[i] = parseInt(this.value);
-							balanceSliders(i);
-						});
-					}
-				}
+				    let labelElement = document.getElementById(`live-val-${i}`);
+				    let fillElement = document.getElementById(`live-fill-${i}`);
+				    let sliderElement = document.getElementById(`slider-${i}`);
+				
+				    if (labelElement) {
+				        // 2. THE DIVIDE CONVERSION: Money divided by price (Math.floor rounds it cleanly)
+				        let convertedItemCount = Math.floor(barValues[i] / ITEM_PRICES[i]);
+				        
+				        // 3. PUSH CONVERTED VALUE TO TEXT: Displays raw counts instead of the '$' symbol
+				        labelElement.innerText = convertedItemCount.toLocaleString();
+				    }
 
-				balanceSliders(0);
-			}
 		</script>
 
 
