@@ -236,19 +236,21 @@
 						}
 					}
 				}
+// Bind input slider events dynamically
+				for (let i = 0; i < 5; i++) {
+					let el = document.getElementById(`${inputPrefix}${i}`);
+					if (el) {
+						el.addEventListener('input', function() {
+							poolValues[i] = parseInt(this.value);
+							computeAllocations(i);
+						});
+					}
+				}
 
-			for (let i = 0; i < 5; i++) {
-			    let labelElement = document.getElementById(`live-val-${i}`);
-			    let fillElement = document.getElementById(`live-fill-${i}`);
-			    let sliderElement = document.getElementById(`slider-${i}`);
-			
-			    if (labelElement) {
-			        labelElement.innerText = '$' + barValues[i].toLocaleString();
-			    }
-
-
-						</div>
-						<!-- ========================================== -->
+				// Run an initial boot render loop to lock heights
+				computeAllocations(0);
+			}
+		</script>
 
 					</div>
 					<a href="#three" class="goto-next scrolly">Next</a>
