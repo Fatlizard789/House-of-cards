@@ -282,8 +282,8 @@
 				try {
 					window.mapInstance = L.map('map-container').setView([47.6062, -122.3321], 5);
 					
-					L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-						attribution: '© OpenStreetMap contributors'
+					L.tileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
+    				attribution: '© OpenStreetMap contributors'
 					}).addTo(window.mapInstance);
 
 					// Drop Pins across coordinate boundaries
