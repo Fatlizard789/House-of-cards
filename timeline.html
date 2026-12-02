@@ -214,7 +214,7 @@
 						display_date: "1993",
 						text: { 
 							headline: "Magic: The Gathering Debut", 
-							text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, setting the randomized booster rarity framework for all future trading card games." 
+							text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, ing the randomized booster rarity framework for all future trading card games." 
 						},
 						location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" },
 						media: "https://unsplash.com"
@@ -299,3 +299,6 @@
 				// Arrow Navigation Clicks trigger timeline steps
 				$('#prev-arrow').on('click', function() { timelineInstance.goToPrev(); });
 				$('#next-arrow').on('click', function() { timelineInstance.goToNext(); });
+				setInterval(() => { map.invalidateSize(); }, 500);
+			});
+		</script>
