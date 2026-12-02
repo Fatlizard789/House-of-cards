@@ -151,76 +151,94 @@
 
 		</div>
 
-		<!-- Leaflet JS Map Engine -->
-		<script src="https://unpkg.com"></script>
-		
-		<!-- TimelineJS Content Slide Engine -->
-		<script src="https://knightlab.com"></script>
-
-		<!-- Sync Script Engine Mapping Your Content Context (MTG, Pokemon, YuGiOh) -->
+	<!-- INTERACTIVE MAPPING APPLICATION LOGIC -->
 		<script>
-			// 1. Initialize Map inside template coordinates
-			const map = L.map('map-container').setView([25, 0], 2); // Global overview map display orientation
-			
-			L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-				attribution: '© OpenStreetMap contributors'
-			}).addTo(map);
-
-			// 2. Custom Data Array built from your page text content
-			const tcgHistoryEvents = [
-				{
-					start_date: { year: "1993", month: "8", day: "5" },
-					text: { 
-						headline: "Magic: The Gathering Debut", 
-						text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, setting the randomized rarity framework for all future TCG architectures." 
-					},
-					location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" }
-				},
-				{
-					start_date: { year: "1996", month: "10", day: "20" },
-					text: { 
-						headline: "Pokémon TCG Launches in Japan", 
-						text: "Media Factory rolls out the original Pocket Monsters card run, shifting collectibility priorities directly onto character IP and visual holo variants." 
-					},
-					location: { lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" }
-				},
-				{
-					start_date: { year: "1999", month: "2", day: "4" },
-					text: { 
-						headline: "Yu-Gi-Oh! OCG Premiere", 
-						text: "Konami launches the card game format across Japan, dropping classical resource pools for rapid, action-driven gameplay reflecting manga lore." 
-					},
-					location: { lat: 35.6664, lng: 139.7313, name: "Konami HQ - Minato, Tokyo" }
-				}
-			];
-
-			// 3. Format payload map configuration package
-			const timelinePayload = {
-				events: tcgHistoryEvents.map((evt, idx) => ({
-					unique_id: idx.toString(),
-					start_date: evt.start_date,
-					text: evt.text
-				}))
-			};
-
-			// 4. Fire up TimelineJS framework engine instance
-			const timelineInstance = new TL.Timeline('timeline-container', timelinePayload, {
-				start_at_slide: 0,
-				height: '100%'
-			});
-
-			// 5. Populate markers across geographic layout zones
-			const systemMapMarkers = {};
-
-			tcgHistoryEvents.forEach((evt, idx) => {
-				const pin = L.marker([evt.location.lat, evt.location.lng])
-					.addTo(map)
-					.bindPopup(`<b>${evt.text.headline}</b><br>${evt.location.name}`);
+			// This forces the code to wait until the theme finishes its loading animation
+			window.addEventListener('load', function() {
 				
-				systemMapMarkers[idx] = pin;
+				// 1. Initialize Leaflet Map Instance
+				const map = L.map('map-container').setView([25, 0], 2);
+				
+				L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					attribution: '© OpenStreetMap contributors'
+				}).addTo(map);
 
-				// Action: Pin selections snap slider windows to specific items
-				pin.on('click', () => {
-					timelineInstance.goToId(idx.toString());
+				// 2. Chrono-Spatial Dataset
+				const tcgHistoryEvents = [
+					{
+						start_date: { year: "1993", month: "8", day: "5" },
+						text: { 
+							headline: "Magic: The Gathering Debut", 
+							text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, setting the randomized rarity framework for all TCG architectures." 
+						},
+						location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" }
+					},
+					{
+						start_date: { year: "1996", month: "10", day: "20" },
+						text: { 
+							headline: "Pokémon TCG Launches in Japan", 
+							text: "Media Factory rolls out the original Pocket Monsters card run, shifting collectibility priorities directly onto character IP and shiny holo variants." 
+						},
+						location: { lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" }
+					},
+					{
+						start_date: { year: "1999", month: "2", day: "4" },
+						text: { 
+							headline: "Yu-Gi-Oh! OCG Premiere", 
+							text: "Konami launch the card game format across Japan, dropping classical resource pools for rapid, action-driven gameplay reflecting manga lore." 
+						},
+						location: { lat: 35.6664, lng: 139.7313, name: "Konami HQ - Minato, Tokyo" }
+					}
+				];
+
+				// 3. Package Payload data for TimelineJS Engine
+				const timelinePayload = {
+					events: tcgHistoryEvents.map((evt, idx) => ({
+						unique_id: idx.toString(),
+						start_date: evt.start_date,
+						text: evt.text
+					}))
+				};
+
+				// 4. Instantiate TimelineJS Frame
+				const timelineInstance = new TL.Timeline('timeline-container', timelinePayload, {
+					start_at_slide: 0,
+					height: '100%'
 				});
+
+				// 5. Generate and Bind Interactive Map Pins
+				const systemMapMarkers = {};
+
+				tcgHistoryEvents.forEach((evt, idx) => {
+					const pin = L.marker([evt.location.lat, evt.location.lng])
+						.addTo(map)
+						.bindPopup(`<b>${evt.text.headline}</b><br>${evt.location.name}`);
+					
+					systemMapMarkers[idx] = pin;
+
+					// Map Pin Selection updates Timeline
+					pin.on('click', () => {
+						timelineInstance.goToId(idx.toString());
+					});
+				});
+
+				// 6. Timeline Slide switches update Map Location camera
+				timelineInstance.on('change', (payload) => {
+					const selectedIndex = payload.unique_id;
+					const matchedNode = tcgHistoryEvents[selectedIndex];
+					
+					if (matchedNode) {
+						map.flyTo([matchedNode.location.lat, matchedNode.location.lng], 6);
+						if (systemMapMarkers[selectedIndex]) {
+							systemMapMarkers[selectedIndex].openPopup();
+						}
+					}
+				});
+
+				// Fixes Leaflet tile rendering glitches caused by responsive layouts
+				setTimeout(() => {
+					map.invalidateSize();
+				}, 400);
+
 			});
+		</script>
