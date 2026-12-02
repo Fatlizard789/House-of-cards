@@ -11,6 +11,51 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			.flip-card {
+				width: 260px;
+				height: 360px;
+				margin: 2em auto;
+				perspective: 1000px;
+				cursor: pointer;
+			}
+			.flip-card-inner {
+				position: relative;
+				width: 100%;
+				height: 100%;
+				transition: transform 0.7s;
+				transform-style: preserve-3d;
+			}
+			.flip-card.flipped .flip-card-inner {
+				transform: rotateY(180deg);
+			}
+			.flip-card-front,
+			.flip-card-back {
+				position: absolute;
+				inset: 0;
+				backface-visibility: hidden;
+				-webkit-backface-visibility: hidden;
+				border-radius: 10px;
+				overflow: hidden;
+				box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+			}
+			.flip-card-front img,
+			.flip-card-back img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.flip-card-back {
+				transform: rotateY(180deg);
+			}
+			.flip-caption {
+				text-align: center;
+				font-size: 0.8em;
+				opacity: 0.7;
+				margin-top: -1em;
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
@@ -97,6 +142,18 @@
 											<li>Early Sports: In 1887, Goodwin & Company produced the famous Old Judge and Gypsy Queen cigarette brands, 
 												which featured the very first continuous run of photographic baseball cards, capturing players in artificial "action" poses inside a photography studio.</li>
 										</ul>
+										<!-- Flip card -->
+											<div class="flip-card" id="honus-card" tabindex="0" role="button" aria-label="Flip the card">
+												<div class="flip-card-inner">
+													<div class="flip-card-front">
+														<img src="images/honus-front.jpg" alt="T206 Honus Wagner card front" />
+													</div>
+													<div class="flip-card-back">
+														<img src="images/honus-back.jpg" alt="T206 Honus Wagner card back" />
+													</div>
+												</div>
+											</div>
+											<p class="flip-caption">Click the card to flip it</p>
 										<p>Between 1909 and 1911, the American Tobacco Company (ATC) used its monopoly power to launch the historic T206 card set, 
 											featuring 524 baseball player lithographs packed inside cigarette brands like Sweet Caporal and Piedmont to crush rival brands and possibly the most influential card ever. 
 											What makes this set so historic is the Honus Wagner card, Honus Wagner one of the first five charter members of the Baseball Hall of Fame denied use of his likeness shortly after production
