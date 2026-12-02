@@ -181,27 +181,42 @@
 						</div>
 
 
-				<!-- COMPLETELY FREE FREESTYLE BAR DRAGGER ENGINE -->
-			<!-- FREESTYLE INDEPENDENT DIVISION ENGINE SCRIPT -->
-			<!-- VALUE DISTRIBUTION 5-COLUMN BALANCER REALTIME SCRIPT -->
+						<!-- UNIVERSAL SHARED POOL BALANCER ENGINE -->
 		<script>
-			// We look for our slider elements container every 100ms to bypass theme animation overrides
 			let bootBalancerCheck = setInterval(function() {
-				if (document.getElementById('slider-0') === null) return;
+				// Smart check: looks for any of your common naming formats
+				let hasSliders = document.getElementById('slider-0') || 
+				                 document.getElementById('slider-input-0') || 
+				                 document.getElementById('slider-node-0');
+				if (!hasSliders) return;
+				
 				clearInterval(bootBalancerCheck);
 				startSharedPoolBalancer();
 			}, 100);
 
 			function startSharedPoolBalancer() {
 				const TOTAL_POOL_CAP = 3000000;
-				// Starts perfectly balanced split evenly across all 5 columns ($600,000 each)
 				let poolValues =;
+
+				// Detect exactly what ID format your HTML is using
+				let inputPrefix = 'slider-';
+				let fillPrefix = 'live-fill-';
+				let valPrefix = 'live-val-';
+
+				if (document.getElementById('slider-input-0')) {
+					inputPrefix = 'slider-input-';
+					fillPrefix = 'bar-fill-';
+					valPrefix = 'val-display-';
+				} else if (document.getElementById('slider-node-0')) {
+					inputPrefix = 'slider-node-';
+					fillPrefix = 'fill-bar-';
+					valPrefix = 'label-val-';
+				}
 
 				function computeAllocations(changedIndex) {
 					let draggedValue = poolValues[changedIndex];
 					let remainderTarget = TOTAL_POOL_CAP - draggedValue;
 
-					// Filter out the dragged bar to find the remaining 4 bars
 					let otherIndices = [0, 1, 2, 3, 4].filter(idx => idx !== changedIndex);
 					let sumOthers = 0;
 					otherIndices.forEach(idx => { sumOthers += poolValues[idx]; });
@@ -210,7 +225,6 @@
 						if (sumOthers > 0) {
 							let splitRatio = poolValues[idx] / sumOthers;
 							if (i === otherIndices.length - 1) {
-								// Last column takes the remaining absolute dust to avoid rounding calculation glitches
 								let currentSum = draggedValue;
 								for (let j = 0; j < i; j++) { currentSum += poolValues[otherIndices[j]]; }
 								poolValues[idx] = TOTAL_POOL_CAP - currentSum;
@@ -218,16 +232,15 @@
 								poolValues[idx] = Math.round(remainderTarget * splitRatio);
 							}
 						} else {
-							// Default fallback split if all other items hit absolute zero
 							poolValues[idx] = Math.round(remainderTarget / 4);
 						}
 					});
 
-					// Force visual updates onto the native DOM layout tags
+					// Push the calculations back to the HTML elements safely
 					for (let i = 0; i < 5; i++) {
-						let label = document.getElementById(`live-val-${i}`);
-						let fill = document.getElementById(`live-fill-${i}`);
-						let slider = document.getElementById(`slider-${i}`);
+						let label = document.getElementById(`${valPrefix}${i}`);
+						let fill = document.getElementById(`${fillPrefix}${i}`);
+						let slider = document.getElementById(`${inputPrefix}${i}`);
 
 						if (label) label.innerText = '$' + poolValues[i].toLocaleString();
 						if (slider) slider.value = poolValues[i];
@@ -238,9 +251,9 @@
 					}
 				}
 
-				// Bind real-time tracking input interactions directly to the columns
+				// Bind input slider events dynamically
 				for (let i = 0; i < 5; i++) {
-					let el = document.getElementById(`slider-${i}`);
+					let el = document.getElementById(`${inputPrefix}${i}`);
 					if (el) {
 						el.addEventListener('input', function() {
 							poolValues[i] = parseInt(this.value);
@@ -249,10 +262,11 @@
 					}
 				}
 
-				// Fire calculation once on boot to sync elements layout height
+				// Run an initial boot render loop to lock heights
 				computeAllocations(0);
 			}
 		</script>
+
 
 
 						</div>
