@@ -181,10 +181,19 @@
 
 		<!-- BALANCING ENGINE SCRIPT (Put this directly below the box inside your code) -->
 	<script>
-			window.addEventListener('load', function() {
+			// We look for your sliders every 100 milliseconds to bypass theme delays
+			let bootCheckLoop = setInterval(function() {
+				// Verify that our targets exist on the live screen layout
+				if (document.getElementById('slider-0') === null) return;
+				
+				// Once found, stop the loop and boot the engine instantly!
+				clearInterval(bootCheckLoop);
+				initializeBalancerEngine();
+			}, 100);
+
+			function initializeBalancerEngine() {
 				const POOL_CAP = 3000000;
-				// Tracks current numeric allocations for all 5 bars
-				let barValues =;
+				let barValues = [1000000, 500000, 500000, 500000, 500000];
 
 				function balanceSliders(changedIndex) {
 					let activeVal = barValues[changedIndex];
@@ -209,7 +218,6 @@
 						}
 					});
 
-					// FORCES NUMBERS TO REWRITE: Uses pure native DOM commands
 					for (let i = 0; i < 5; i++) {
 						let labelElement = document.getElementById(`live-val-${i}`);
 						let fillElement = document.getElementById(`live-fill-${i}`);
@@ -228,7 +236,6 @@
 					}
 				}
 
-				// Attaches direct real-time input listeners to all 5 sliders
 				for (let i = 0; i < 5; i++) {
 					let el = document.getElementById(`slider-${i}`);
 					if (el) {
@@ -239,9 +246,8 @@
 					}
 				}
 
-				// Initialize visual calculations on page startup
 				balanceSliders(0);
-			});
+			}
 		</script>
 
 
