@@ -182,6 +182,7 @@
 
 
 								<!-- UNIVERSAL SHARED POOL BALANCER ENGINE -->
+				<!-- UNIVERSAL VALUE DISTRIBUTION BALANCER ENGINE -->
 		<script>
 			let bootBalancerCheck = setInterval(function() {
 				// Smart check: looks for any of your common naming formats
@@ -196,9 +197,10 @@
 
 			function startSharedPoolBalancer() {
 				const TOTAL_POOL_CAP = 3000000;
+				// Pre-filled starting values so your script never freezes
 				let poolValues =;
 
-				// Detect exactly what ID format your HTML is using
+				// Automatically detects exactly what ID format your HTML elements are using
 				let inputPrefix = 'slider-';
 				let fillPrefix = 'live-fill-';
 				let valPrefix = 'live-val-';
@@ -242,16 +244,19 @@
 						let fill = document.getElementById(`${fillPrefix}${i}`);
 						let slider = document.getElementById(`${inputPrefix}${i}`);
 
-						if (label) label.innerText = '$' + poolValues[i].toLocaleString();
 						if (slider) slider.value = poolValues[i];
 						if (fill) {
 							let heightPct = (poolValues[i] / TOTAL_POOL_CAP) * 100;
 							fill.style.height = heightPct + '%';
 						}
+						if (label) {
+							// Restored to return original dollar signs
+							label.innerText = '$' + poolValues[i].toLocaleString();
+						}
 					}
 				}
 
-				// Bind input slider events dynamically
+				// Bind input slider events dynamically based on detected prefixes
 				for (let i = 0; i < 5; i++) {
 					let el = document.getElementById(`${inputPrefix}${i}`);
 					if (el) {
@@ -262,10 +267,11 @@
 					}
 				}
 
-				// Run an initial boot render loop to lock heights
+				// Run an initial boot render loop to lock starting configuration balances
 				computeAllocations(0);
 			}
 		</script>
+
 
 
 					</div>
