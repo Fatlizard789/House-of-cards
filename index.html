@@ -200,22 +200,20 @@
 
 		// Edit these prices to whatever you like
 		const EQUIVALENTS = [
-			{ icon: '🍔', name: 'burgers', price: 5 },
 			{ icon: '🥤', name: 'cokes',   price: 2 },
+			{ icon: '🍔', name: 'burgers', price: 5 },
 			{ icon: '📱', name: 'phones',  price: 1000 },
 			{ icon: '🚗', name: 'cars',    price: 35000 },
 			{ icon: '🏠', name: 'houses',  price: 400000 }
 		];
-
-		function equivalentsHTML(value) {
-			return EQUIVALENTS.map(function(e) {
-				let count = value / e.price;
-				// Whole numbers for cheap items, one decimal for big-ticket items
-				let text = e.price >= 10000
-					? count.toLocaleString(undefined, { maximumFractionDigits: 1 })
-					: Math.floor(count).toLocaleString();
-				return e.icon + ' ' + text + ' ' + e.name;
-			}).join('<br>');
+		
+		function equivalentsHTML(index, value) {
+			let e = EQUIVALENTS[index];
+			let count = value / e.price;
+			let text = e.price >= 10000
+				? count.toLocaleString(undefined, { maximumFractionDigits: 1 })
+				: Math.floor(count).toLocaleString();
+			return e.icon + ' ' + text + ' ' + e.name;
 		}
 
 		let inputPrefix = 'slider-';
@@ -273,7 +271,7 @@
 					eq.style.cssText = 'font-size:11px;line-height:1.5;opacity:.85;margin-top:4px;';
 					label.parentNode.appendChild(eq);
 				}
-				if (eq) eq.innerHTML = equivalentsHTML(poolValues[i]);
+				if (eq) eq.innerHTML = equivalentsHTML(i, poolValues[i]);
 			}
 		}
 
