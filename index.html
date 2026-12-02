@@ -237,17 +237,14 @@
 					}
 				}
 
-				for (let i = 0; i < 5; i++) {
-				    let labelElement = document.getElementById(`live-val-${i}`);
-				    let fillElement = document.getElementById(`live-fill-${i}`);
-				    let sliderElement = document.getElementById(`slider-${i}`);
-				
-				    if (labelElement) {
-				        labelElement.innerText = '$' + barValues[i].toLocaleString();
-				    }
-
-		</script>
-
+			for (let i = 0; i < 5; i++) {
+			    let labelElement = document.getElementById(`live-val-${i}`);
+			    let fillElement = document.getElementById(`live-fill-${i}`);
+			    let sliderElement = document.getElementById(`slider-${i}`);
+			
+			    if (labelElement) {
+			        labelElement.innerText = '$' + barValues[i].toLocaleString();
+			    }
 
 
 						</div>
