@@ -1,195 +1,205 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-	<title>Right Sidebar - Landed by HTML5 UP</title>
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<!-- dont remove this its the template -->
+		<title>Right Sidebar - Landed by HTML5 UP</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TCG History - Interactive Map & Timeline</title>
-    
-    <!-- Leaflet Map CSS and Engine -->
-    <link rel="stylesheet" href="https://unpkg.com" />
-    <script src="https://unpkg.com"></script>
-    
-    <!-- TimelineJS CSS and Engine -->
-    <link title="timeline-styles" rel="stylesheet" href="https://knightlab.com" />
-    <script src="https://knightlab.com"></script>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>TCG History - Interactive Map & Timeline</title>
+		<!-- dont remove this its the template -->
 
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #1a1a1a;
-            color: #ffffff;
-            overflow: hidden;
-        }
-        #nav-back {
-            position: absolute;
-            top: 15px;
-            left: 50px;
-            z-index: 1000;
-            background: rgba(0, 0, 0, 0.8);
-            padding: 10px 15px;
-            border-radius: 4px;
-            text-decoration: none;
-            color: #fff;
-            font-weight: bold;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 14px;
-        }
-        #nav-back:hover {
-            background: #fff;
-            color: #000;
-        }
-        #map-container {
-            height: 55%;
-            width: 100%;
-        }
-        #timeline-container {
-            height: 45%;
-            width: 100%;
-            background: #ffffff;
-            border-top: 2px solid #333;
-        }
-        /* Keep TimelineJS text fully dark and readable */
-        #timeline-container .tl-timeline,
-        #timeline-container h2, 
-        #timeline-container h3, 
-        #timeline-container p, 
-        #timeline-container span,
-        #timeline-container div {
-            color: #000000 !important;
-        }
-    </style>
-</head>
-<body>
-    <!-- Header -->
-				<header id="header">
-					<h1 id="logo"><a href="index.html">Landed</a></h1>
-					<nav id="nav">
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li>
-								<a href="#">History</a>
-								<ul>
-									<li><a href="left-sidebar.html">Tobacco and Candy</a></li>
-									<li><a href="right-sidebar.html">Topps and Junk</a></li>
-									<li><a href="no-sidebar.html">TCG Revolution</a></li>
-									<li><a href="timeline.html">timeline</a></li>
-									<li>
-										<a href="#">Submenu</a>
-										<ul>
-											<li><a href="#">Option 1</a></li>
-											<li><a href="#">Option 2</a></li>
-											<li><a href="#">Option 3</a></li>
-											<li><a href="#">Option 4</a></li>
-										</ul>
-									</li>
-								</ul>
-							</li>
-							<li><a href="elements.html">Elements</a></li>
-						</ul>
-					</nav>
-				</header>
+		<!-- Core Map & Timeline Engine Style Requirements -->
+		<link rel="stylesheet" href="https://unpkg.com" />
+		<link title="timeline-styles" rel="stylesheet" href="https://knightlab.com" />
 
-    <!-- Map and Timeline Layout Elements -->
-    <div id="map-container"></div>
-    <div id="timeline-container"></div>
+		<style>
+			html, body {
+				margin: 0;
+				padding: 0;
+				height: 100%;
+				overflow: hidden !important;
+				background: #1c1d26;
+			}
+			#page-wrapper {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+			}
+			#app-workspace {
+				margin-top: 65px; 
+				height: calc(100% - 65px);
+				width: 100%;
+				display: flex;
+				flex-direction: column;
+			}
+			#map-container {
+				height: 55%;
+				width: 100%;
+				background: #2c2c2c;
+			}
+			#timeline-container {
+				height: 45%;
+				width: 100%;
+				background: #ffffff;
+			}
+			/* Theme text visibility fixes */
+			#timeline-container .tl-timeline,
+			#timeline-container h2, 
+			#timeline-container h3, 
+			#timeline-container p, 
+			#timeline-container span,
+			#timeline-container div {
+				color: #000000 !important;
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+		<div id="page-wrapper">
 
-    <script>
-        // 1. Initialize Map Instance
-        const map = L.map('map-container').setView([25, 0], 2);
-        
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors'
-        }).addTo(map);
+			<!-- Header Menu Navigation Panel Bar -->
+			<header id="header">
+				<h1 id="logo"><a href="index.html">Landed</a></h1>
+				<nav id="nav">
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="timeline.html" style="font-weight: bold;">Interactive Map</a></li>
+						<li>
+							<a href="#">History</a>
+							<ul>
+								<li><a href="left-sidebar.html">Tobacco and Candy</a></li>
+								<li><a href="right-sidebar.html">Topps and Junk</a></li>
+								<li><a href="no-sidebar.html">TCG Revolution</a></li>
+							</ul>
+						</li>
+						<li><a href="elements.html">Elements</a></li>
+					</ul>
+				</nav>
+			</header>
 
-        // 2. Map and Time History Dataset
-        const tcgHistoryEvents = [
-            {
-                start_date: { year: "1993", month: "8", day: "5" },
-                text: { 
-                    headline: "Magic: The Gathering Debut", 
-                    text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, setting the randomized rarity framework for all future TCG architectures." 
-				},
-                location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" }
-            },
-            {
-                start_date: { year: "1996", month: "10", day: "20" },
-                text: { 
-                    headline: "Pokémon TCG Launches in Japan", 
-                    text: "Media Factory rolls out the original Pocket Monsters card run, shifting collectibility priorities directly onto character IP and shiny holo variants." 
-				},
-                location: { lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" }
-            },
-            {
-                start_date: { year: "1999", month: "2", day: "4" },
-                text: { 
-                    headline: "Yu-Gi-Oh! OCG Premiere", 
-                    text: "Konami launches the card game format across Japan, dropping classical resource pools for rapid, action-driven gameplay reflecting manga lore." 
-				},
-                location: { lat: 35.6664, lng: 139.7313, name: "Konami HQ - Minato, Tokyo" }
-            }
-        ];
+			<!-- Isolated Canvas Containers Area -->
+			<div id="app-workspace">
+				<div id="map-container"></div>
+				<div id="timeline-container"></div>
+			</div>
 
-        // 3. Format Payload for TimelineJS
-        const timelinePayload = {
-            events: tcgHistoryEvents.map((evt, idx) => ({
-                unique_id: idx.toString(),
-                start_date: evt.start_date,
-                text: evt.text
-            }))
-        };
+		</div>
 
-        // 4. Instantiate TimelineJS Frame
-        const timelineInstance = new TL.Timeline('timeline-container', timelinePayload, {
-            start_at_slide: 0,
-            height: '100%'
-        });
+		<!-- dont remove this its the template -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/jquery.dropotron.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+		<!-- dont remove this its the template -->
 
-        // 5. Generate and Bind Map Markers
-        const systemMapMarkers = {};
+		<!-- External Engine Scripts Loaded Right Before Execution -->
+		<script src="https://unpkg.com"></script>
+		<script src="https://knightlab.com"></script>
 
-        tcgHistoryEvents.forEach((evt, idx) => {
-            const pin = L.marker([evt.location.lat, evt.location.lng])
-                .addTo(map)
-                .bindPopup(`<b>${evt.text.headline}</b><br>${evt.location.name}`);
-            
-            systemMapMarkers[idx] = pin;
+		<!-- Interactive Mapping Application Sync Engine -->
+		<script>
+			function initApp() {
+				// Safety check to ensure Leaflet (L) and Timeline (TL) are available in the browser
+				if (typeof L === 'undefined' || typeof TL === 'undefined') {
+					setTimeout(initApp, 100);
+					return;
+				}
 
-            // Map selection changes the timeline slide
-            pin.on('click', () => {
-                timelineInstance.goToId(idx.toString());
-            });
-        });
+				// Initialize Map
+				const map = L.map('map-container').setView([25, 0], 2);
+				
+				L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					attribution: '© OpenStreetMap contributors'
+				}).addTo(map);
 
-        // 6. Timeline changes move the map camera view
-        timelineInstance.on('change', (payload) => {
-            const selectedIndex = payload.unique_id;
-            const matchedNode = tcgHistoryEvents[selectedIndex];
-            
-            if (matchedNode) {
-                map.flyTo([matchedNode.location.lat, matchedNode.location.lng], 6);
-                if (systemMapMarkers[selectedIndex]) {
-                    systemMapMarkers[selectedIndex].openPopup();
-                }
-            }
-        });
-    </script>
-	<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+				// History Events Database
+				const tcgHistoryEvents = [
+					{
+						start_date: { year: "1993", month: "8", day: "5" },
+						text: { 
+							headline: "Magic: The Gathering Debut", 
+							text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, setting the randomized rarity framework for all TCG architectures." 
+						},
+						location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" }
+					},
+					{
+						start_date: { year: "1996", month: "10", day: "20" },
+						text: { 
+							headline: "Pokémon TCG Launches in Japan", 
+							text: "Media Factory rolls out the original Pocket Monsters card run, shifting collectibility priorities directly onto character IP and shiny holo variants." 
+						},
+						location: { lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" }
+					},
+					{
+						start_date: { year: "1999", month: "2", day: "4" },
+						text: { 
+							headline: "Yu-Gi-Oh! OCG Premiere", 
+							text: "Konami launches the card game format across Japan, dropping classical resource pools for rapid, action-driven gameplay reflecting manga lore." 
+						},
+						location: { lat: 35.6664, lng: 139.7313, name: "Konami HQ - Minato, Tokyo" }
+					}
+				];
 
-</body>
+				// Format Timeline Payload
+				const timelinePayload = {
+					events: tcgHistoryEvents.map((evt, idx) => ({
+						unique_id: idx.toString(),
+						start_date: evt.start_date,
+						text: evt.text
+					}))
+				};
+
+				// Launch TimelineJS Frame Engine
+				const timelineInstance = new TL.Timeline('timeline-container', timelinePayload, {
+					start_at_slide: 0,
+					height: '100%'
+				});
+
+				// Generate Map Markers
+				const systemMapMarkers = {};
+
+				tcgHistoryEvents.forEach((evt, idx) => {
+					const pin = L.marker([evt.location.lat, evt.location.lng])
+						.addTo(map)
+						.bindPopup(`<b>${evt.text.headline}</b><br>${evt.location.name}`);
+					
+					systemMapMarkers[idx] = pin;
+
+					pin.on('click', () => {
+						timelineInstance.goToId(idx.toString());
+					});
+				});
+
+				// Sync Timeline Slides to Map Camera Sweeps
+				timelineInstance.on('change', (payload) => {
+					const selectedIndex = payload.unique_id;
+					const matchedNode = tcgHistoryEvents[selectedIndex];
+					
+					if (matchedNode) {
+						map.flyTo([matchedNode.location.lat, matchedNode.location.lng], 6);
+						if (systemMapMarkers[selectedIndex]) {
+							systemMapMarkers[selectedIndex].openPopup();
+						}
+					}
+				});
+
+				// Recalibrate layouts frames sizing rules
+				setTimeout(() => {
+					map.invalidateSize();
+				}, 600);
+			}
+
+			// Fire initialization loop once parent window reports completion
+			window.addEventListener('load', initApp);
+		</script>
+
+	</body>
+</html>
 </html>
