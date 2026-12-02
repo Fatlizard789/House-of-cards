@@ -9,8 +9,41 @@
 		<title>No Sidebar - Landed by HTML5 UP</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		
+		<!-- Leaflet CSS for Map -->
+		<link rel="stylesheet" href="https://unpkg.com" />
+		
+		<!-- TimelineJS CSS -->
+		<link title="timeline-styles" rel="stylesheet" href="https://knightlab.com">
+
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+		<!-- Custom embedded layout adjustments to blend with Landed template styling -->
+		<style>
+			#map-container {
+				height: 400px;
+				width: 100%;
+				border-radius: 4px;
+				border: 1px solid rgba(255, 255, 255, 0.15);
+				margin-bottom: 2em;
+			}
+			#timeline-container {
+				height: 450px;
+				width: 100%;
+				background: #fff;
+				color: #000 !important;
+				border-radius: 4px;
+				margin-bottom: 3em;
+			}
+			/* Fix for TimelineJS text visibility inside dark template styles */
+			#timeline-container .tl-timeline {
+				font-family: inherit;
+			}
+			#timeline-container h2, #timeline-container p {
+				color: #000 !important;
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
@@ -53,7 +86,15 @@
 
 						<!-- Content -->
 							<section id="content">
-								<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
+								
+								<!-- SPLICED INTERACTIVE ELEMENT WINDOWS HERE -->
+								<!-- Map Canvas Panel -->
+								<div id="map-container"></div>
+
+								<!-- TimelineJS Canvas Panel -->
+								<div id="timeline-container"></div>
+								<!-- END OF SPLICED WINDOWS -->
+
 								<h3>Magic: The Gathering: Inventing the Genre</h3>
 								<p>In 1993, a mathematics doctoral student named Richard Garfield pitched a game to a small Seattle-based company called Wizards of the Coast. 
 									He wanted to design a game that players could easily carry around and play between sessions at gaming conventions.</p>
@@ -110,15 +151,48 @@
 
 		</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+		<!-- Leaflet JS Map Engine -->
+		<script src="https://unpkg.com"></script>
+		
+		<!-- TimelineJS Content Slide Engine -->
+		<script src="https://knightlab.com"></script>
 
-	</body>
-</html>
+		<!-- Sync Script Engine Mapping Your Content Context (MTG, Pokemon, YuGiOh) -->
+		<script>
+			// 1. Initialize Map inside template coordinates
+			const map = L.map('map-container').setView([25, 0], 2); // Global overview map display orientation
+			
+			L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+				attribution: '© OpenStreetMap contributors'
+			}).addTo(map);
+
+			// 2. Custom Data Array built from your page text content
+			const tcgHistoryEvents = [
+				{
+					start_date: { year: "1993", month: "8", day: "5" },
+					text: { 
+						headline: "Magic: The Gathering Debut", 
+						text: "Richard Garfield and Wizards of the Coast unleash MTG in Seattle, setting the randomized rarity framework for all future TCG architectures." 
+					},
+					location: { lat: 47.6062, lng: -122.3321, name: "Seattle, WA, USA" }
+				},
+				{
+					start_date: { year: "1996", month: "10", day: "20" },
+					text: { 
+						headline: "Pokémon TCG Launches in Japan", 
+						text: "Media Factory rolls out the original Pocket Monsters card run, shifting collectibility priorities directly onto character IP and visual holo variants." 
+					},
+					location: { lat: 35.6764, lng: 139.6500, name: "Tokyo, Japan" }
+				},
+				{
+					start_date: { year: "1999", month: "2", day: "4" },
+					text: { 
+						headline: "Yu-Gi-Oh! OCG Premiere", 
+						text: "Konami launches the card game format across Japan, dropping classical resource pools for rapid, action-driven gameplay reflecting manga lore." 
+					},
+					location: { lat: 35.6664, lng: 139.7313, name: "Konami HQ - Minato, Tokyo" }
+				}
+			];
+
+			// 3. Format payload map configuration package
+			const timelinePayload = {
