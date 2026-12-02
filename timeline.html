@@ -222,7 +222,7 @@
 				});
 			});
 
-			// 1. COMPLETELY ISOLATED PANEL SWITCHER (Cannot crash)
+			// 1. COMPLETELY ISOLATED PANEL SWITCHER
 			let activeIndex = 0;
 			const totalPanels = 3;
 
@@ -237,13 +237,18 @@
 				$('.card-panel').removeClass('active').hide();
 				$('#panel-' + index).addClass('active').show();
 
-				// Highlight Timeline Year Buttons
-				$('.timeline-node').removeClass('active-node');
-				$('#node-' + index).addClass('active-node');
-
 				activeIndex = index;
 
-				// Move Map Focus safely only if Leaflet successfully downloaded
+				// A. Safely move your custom timeline marker dot at the bottom
+				if (window.timelineStrip && window.timelineStrip.goToId) {
+					try {
+						window.timelineStrip.goToId(index.toString());
+					} catch(e) {
+						console.log("Syncing slider track dot...");
+					}
+				}
+
+				// B. Move Map Focus safely if map is initialized
 				if (typeof window.mapInstance !== 'undefined' && window.mapInstance !== null) {
 					try {
 						window.mapInstance.flyTo([locations[index].lat, locations[index].lng], 6);
@@ -251,10 +256,86 @@
 							window.systemMarkers[index].openPopup();
 						}
 					} catch(e) {
-						console.log("Map movement waiting for load...");
+						console.log("Map shifting to active index coordinates...");
 					}
 				}
 			}
+
+			// Assign Button Listeners
+			$(document).ready(function() {
+				$('.next-btn').off('click').on('click', function(e) {
+					e.preventDefault();
+					let nextIndex = (activeIndex + 1) % totalPanels;
+					showSlide(nextIndex);
+				});
+
+				$('.prev-btn').off('click').on('click', function(e) {
+					e.preventDefault();
+					let prevIndex = (activeIndex - 1 + totalPanels) % totalPanels;
+					showSlide(prevIndex);
+				});
+
+				// Initialize the Interactive Slider Track Line across the bottom
+				initializeTimelineTrack();
+			});
+
+			function initializeTimelineTrack() {
+				if (typeof TL === 'undefined') {
+					setTimeout(initializeTimelineTrack, 100);
+					return;
+				}
+
+				// Format the data track payload with dots for each year
+				const trackPayload = {
+					events: [
+						{ start_date: { year: "1993" }, unique_id: "0", text: { headline: "1993", text: "" } },
+						{ start_date: { year: "1996" }, unique_id: "1", text: { headline: "1996", text: "" } },
+						{ start_date: { year: "1999" }, unique_id: "2", text: { headline: "1999", text: "" } }
+					]
+				};
+
+				try {
+					window.timelineStrip = new TL.Timeline('timeline-track-target', trackPayload, {
+						start_at_slide: 0,
+						height: '100%',
+						timenav_height_percentage: 100, // Forces the navigation timeline track to fill the container space
+						initial_zoom: 3
+					});
+
+					// When a user clicks or slides a dot on the bottom track line, update the panels!
+					window.timelineStrip.on('change', function(payload) {
+						const selectedId = parseInt(payload.unique_id);
+						if (selectedId !== activeIndex) {
+							showSlide(selectedId);
+						}
+					});
+				} catch(err) {
+					console.log("Slider track rendering error:", err);
+				}
+			}
+
+			// 2. ISOLATED MAP ENGINE
+			window.addEventListener('load', function() {
+				if (typeof L === 'undefined') return;
+				try {
+					window.mapInstance = L.map('map-container').setView([47.6062, -122.3321], 5);
+					L.tileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
+						attribution: '© OpenStreetMap contributors'
+					}).addTo(window.mapInstance);
+
+					window.systemMarkers = [];
+					locations.forEach((loc, index) => {
+						const pin = L.marker([loc.lat, loc.lng]).addTo(window.mapInstance);
+						window.systemMarkers.push(pin);
+						pin.on('click', () => { showSlide(index); });
+					});
+
+					showSlide(0);
+					setInterval(() => { window.mapInstance.invalidateSize(); }, 400);
+				} catch(mapError) {
+					console.log("Map loading on standby...", mapError);
+				}
+			});
 
 			// Assign Button Listeners immediately so they never freeze
 			$(document).ready(function() {
