@@ -11,6 +11,27 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+		  /* This targets laptops and smaller screens only */
+		  @media (max-width: 1440px) {
+		    /* 1. Prevent the laptop from inflating text sizes */
+		    html, body {
+		      -webkit-text-size-adjust: 100% !important;
+		      text-size-adjust: 100% !important;
+		    }
+		
+		    /* 2. Scale down ALL text slightly so it fits perfectly inside containers */
+		    body, p, span, li, a {
+		      font-size: 14px !important; /* Forces normal text down */
+		      line-height: 1.4 !important;
+		    }
+		
+		    /* 3. Scale down your headings so they don't clip */
+		    h1 { font-size: 24px !important; }
+		    h2 { font-size: 20px !important; }
+		    h3 { font-size: 18px !important; }
+		  }
+		</style>
 	</head>
 	<body class="is-preload landing">
 		<div id="page-wrapper">
