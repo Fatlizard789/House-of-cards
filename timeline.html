@@ -152,31 +152,33 @@
 				</nav>
 			</header>
 
-			<!-- Screen Workspace Container Grid Wrap -->
-			<div id="app-workspace">
-				<div id="top-split-panel">
-					
-					<!-- Left Side Active Article Node Card Window Layout Frame -->
-					<div id="text-card-panel">
-						<button class="nav-arrow" id="prev-arrow">‹</button>
-						<button class="nav-arrow" id="next-arrow">›</button>
-						
-						<h4 id="event-date">Loading...</h4>
-						<h2 id="event-title">Please Wait</h2>
-						<p id="event-text">Initializing synchronization data fields...</p>
-						<div class="card-media" id="event-media"></div>
-					</div>
+			<!-- Left Side Content Panel Box -->
+<div id="text-card-panel">
+    <!-- Slide Arrows -->
+    <button class="nav-arrow" id="prev-arrow">‹</button>
+    <button class="nav-arrow" id="next-arrow">›</button>
+    
+    <!-- PANEL 1: MAGIC THE GATHERING -->
+    <div class="card-panel active-panel" id="panel-0">
+        <h4>1993</h4>
+        <h2>Magic: The Gathering Debut</h2>
+        <p>Type your personal research about Richard Garfield and Wizards of the Coast here. This card is fully static and manually editable by you.</p>
+    </div>
 
-					<!-- Right Side Geographic Map Window Canvas Box -->
-					<div id="map-container"></div>
-				</div>
+    <!-- PANEL 2: POKÉMON TCG -->
+    <div class="card-panel" id="panel-1" style="display:none;">
+        <h4>1996</h4>
+        <h2>Pokémon TCG Launches</h2>
+        <p>Type your personal research about Media Factory, pocket monsters, and shiny holofoil variants here.</p>
+    </div>
 
-				<!-- Shared Bottom Row Timeline Navigation Tracking Band -->
-				<div id="timeline-container"></div>
-			</div>
-
-		</div>
-
+    <!-- PANEL 3: YU-GI-OH! -->
+    <div class="card-panel" id="panel-2" style="display:none;">
+        <h4>1999</h4>
+        <h2>Yu-Gi-Oh! OCG Premiere</h2>
+        <p>Type your personal research about Konami, anime lore, and fast-paced gameplay mechanics here.</p>
+    </div>
+</div>
 		<!-- dont remove this its the template -->
 		<script src="assets/js/jquery.min.js"></script>
 		<script src="assets/js/jquery.dropotron.min.js"></script>
@@ -271,34 +273,43 @@
 					});
 				});
 
-				// 6. Monitor Slide Changes to Drive Left Card Update and Right Map Sweeps
+			// 6. Monitor Timeline Shifts to Swap Panels and Panning Coordinates
+				let currentIdx = 0;
+
+				function showPanel(index) {
+					// Hide all panels
+					$('.card-panel').hide();
+					// Show only the selected panel
+					$('#panel-' + index).show();
+					
+					// Move map to the matching target city
+					const target = tcgHistoryEvents[index];
+					map.flyTo([target.location.lat, target.location.lng], 6);
+					if (systemMapMarkers[index]) {
+						systemMapMarkers[index].openPopup();
+					}
+					currentIdx = index;
+				}
+
+				// When bottom TimelineJS line is clicked/switched
 				timelineInstance.on('change', function(payload) {
 					const activeIndex = parseInt(payload.unique_id);
-					const dataNode = tcgHistoryEvents[activeIndex];
-					
-					if (dataNode) {
-						// Update Left HTML Content elements explicitly
-						$('#event-date').text(dataNode.display_date);
-						$('#event-title').text(dataNode.text.headline);
-						$('#event-text').text(dataNode.text.text);
-						
-						if (dataNode.media) {
-							$('#event-media').html(`<img src="${dataNode.media}" alt="Slide Media Cover">`);
-						} else {
-							$('#event-media').empty();
-						}
-
-						// Fly map perspective to target location coordinates smoothly
-						map.flyTo([dataNode.location.lat, dataNode.location.lng], 6);
-						if (systemMapMarkers[activeIndex]) {
-							systemMapMarkers[activeIndex].openPopup();
-						}
-					}
+					showPanel(activeIndex);
 				});
 
-				// Arrow Navigation Clicks trigger timeline steps
-				$('#prev-arrow').on('click', function() { timelineInstance.goToPrev(); });
-				$('#next-arrow').on('click', function() { timelineInstance.goToNext(); });
+				// When Right arrow button is clicked
+				$('#next-arrow').on('click', function() {
+					let nextIdx = (currentIdx + 1) % tcgHistoryEvents.length;
+					timelineInstance.goToId(nextIdx.toString());
+					showPanel(nextIdx);
+				});
+
+				// When Left arrow button is clicked
+				$('#prev-arrow').on('click', function() {
+					let prevIdx = (currentIdx - 1 + tcgHistoryEvents.length) % tcgHistoryEvents.length;
+					timelineInstance.goToId(prevIdx.toString());
+					showPanel(prevIdx);
+				});
+
+				// Constantly monitor map container layout bounds
 				setInterval(() => { map.invalidateSize(); }, 500);
-			});
-		</script>
