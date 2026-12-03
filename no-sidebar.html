@@ -54,7 +54,27 @@
 				font-size: 0.8em;
 				opacity: 0.7;
 				margin-top: -1em;
+			.flip-row {
+				display: flex;
+				flex-wrap: wrap;          /* drops to the next line on small screens */
+				justify-content: center;
+				align-items: flex-start;
+				gap: 2em;
+				margin: 2em 0;
 			}
+			
+			.flip-item {
+				text-align: center;
+			}
+			
+			.flip-item .flip-card {
+				margin: 0 auto;           /* the row's gap handles spacing */
+			}
+			
+			.flip-item .flip-caption {
+				margin-top: 0.8em;        /* overrides the -1em so captions don't overlap the card */
+			}
+						}
 		</style>
 	</head>
 	<body class="is-preload">
