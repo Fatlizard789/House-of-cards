@@ -214,15 +214,16 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 			<script>
-				var card = document.getElementById('honus-card');
-				card.addEventListener('click', function () {
-					card.classList.toggle('flipped');
-				});
-				card.addEventListener('keydown', function (e) {
-					if (e.key === 'Enter' || e.key === ' ') {
-						e.preventDefault();
+				document.querySelectorAll('.flip-card').forEach(function (card) {
+					card.addEventListener('click', function () {
 						card.classList.toggle('flipped');
-					}
+					});
+					card.addEventListener('keydown', function (e) {
+						if (e.key === 'Enter' || e.key === ' ') {
+							e.preventDefault();
+							card.classList.toggle('flipped');
+						}
+					});
 				});
 			</script>
 
