@@ -191,6 +191,19 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+		<script>
+				document.querySelectorAll('.flip-card').forEach(function (card) {
+					card.addEventListener('click', function () {
+						card.classList.toggle('flipped');
+					});
+					card.addEventListener('keydown', function (e) {
+						if (e.key === 'Enter' || e.key === ' ') {
+							e.preventDefault();
+							card.classList.toggle('flipped');
+						}
+					});
+				});
+			</script>
 
 	</body>
 </html>
